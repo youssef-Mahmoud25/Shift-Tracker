@@ -10,7 +10,7 @@
   <meta name="application-name" content="Youssef's Shift Tracker">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#1e1b4b">
+  <meta name="theme-color" content="#0A84FF">
 
   <!-- Tailwind CSS with Class Dark Mode Enabled -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -45,18 +45,18 @@
       const ctx = canvas.getContext('2d');
 
       const bgGrad = ctx.createLinearGradient(0, 0, 512, 512);
-      bgGrad.addColorStop(0, '#0f172a');
-      bgGrad.addColorStop(1, '#1e1b4b');
+      bgGrad.addColorStop(0, '#0284c7');
+      bgGrad.addColorStop(1, '#0ea5e9');
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, 512, 512);
 
       const cx = 256, cy = 256, r = 200;
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, 2 * Math.PI);
-      ctx.fillStyle = '#1e293b';
+      ctx.fillStyle = '#0f172a';
       ctx.fill();
       ctx.lineWidth = 10;
-      ctx.strokeStyle = '#64748b';
+      ctx.strokeStyle = '#bae6fd';
       ctx.stroke();
 
       for (let i = 0; i < 12; i++) {
@@ -91,7 +91,7 @@
       ctx.beginPath();
       ctx.moveTo(0, 15);
       ctx.lineTo(0, -(r - 50));
-      ctx.strokeStyle = '#818cf8';
+      ctx.strokeStyle = '#38bdf8';
       ctx.lineWidth = 10;
       ctx.lineCap = 'round';
       ctx.stroke();
@@ -107,12 +107,12 @@
       ctx.textBaseline = 'middle';
       
       const textGrad = ctx.createLinearGradient(150, 150, 360, 360);
-      textGrad.addColorStop(0, '#c7d2fe');
-      textGrad.addColorStop(0.5, '#e0e7ff');
-      textGrad.addColorStop(1, '#a5b4fc');
+      textGrad.addColorStop(0, '#e0f2fe');
+      textGrad.addColorStop(0.5, '#ffffff');
+      textGrad.addColorStop(1, '#7dd3fc');
       
       ctx.fillStyle = textGrad;
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.6)';
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
       ctx.shadowBlur = 20;
       ctx.shadowOffsetY = 8;
       ctx.fillText('YM', cx, cy + 10);
@@ -135,8 +135,8 @@
         short_name: "Youssef's Shift Tracker",
         start_url: ".",
         display: "standalone",
-        background_color: "#1e1b4b",
-        theme_color: "#1e1b4b",
+        background_color: "#EEF4FB",
+        theme_color: "#0A84FF",
         icons: [
           {
             src: iconUrl,
@@ -166,10 +166,18 @@
       -webkit-tap-highlight-color: transparent; 
       min-height: 100vh;
       min-height: 100dvh;
+      padding-bottom: calc(6.25rem + var(--sab));
+    }
+
+    .top-hero-backdrop {
       padding-top: max(1rem, var(--sat));
-      padding-bottom: max(1.25rem, var(--sab));
-      padding-left: max(0.75rem, var(--sal));
-      padding-right: max(0.75rem, var(--sar));
+      padding-left: max(1rem, var(--sal));
+      padding-right: max(1rem, var(--sar));
+    }
+
+    .main-body-container {
+      padding-left: max(1rem, var(--sal));
+      padding-right: max(1rem, var(--sar));
     }
     
     .modal-container {
@@ -177,20 +185,31 @@
       padding-bottom: max(1rem, var(--sab));
     }
 
+    .floating-dock-wrapper {
+      bottom: max(0.85rem, var(--sab));
+      padding-left: max(1rem, var(--sal));
+      padding-right: max(1rem, var(--sar));
+    }
+
     .scrollbar-none::-webkit-scrollbar { display: none; }
     .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="bg-gradient-to-br from-slate-200/80 via-slate-100 to-indigo-100/50 dark:from-slate-950 dark:via-indigo-950/40 dark:to-slate-900 text-slate-800 dark:text-slate-100 font-sans transition-colors duration-300">
+<body class="bg-[#EEF4FB] dark:bg-[#1A1F2B] text-slate-800 dark:text-slate-100 font-sans transition-colors duration-300 relative overflow-x-hidden">
 
-  <div class="max-w-lg mx-auto flex flex-col justify-between min-h-[calc(100dvh-2.5rem)]">
-    
-    <!-- TOP / MAIN SECTION CONTENT -->
-    <div class="space-y-4">
-      <header class="flex justify-between items-center bg-gradient-to-r from-slate-100/95 via-indigo-50/80 to-slate-200/80 dark:from-slate-800/90 dark:via-slate-800/70 dark:to-indigo-950/50 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl shadow-md border border-slate-300/50 dark:border-slate-700/60 transition-all">
+  <!-- TOP SKY-BLUE (LIGHT) / SOFT SLATE-BLUE GRAY (DARK) CURVED GRADIENT BACKDROP -->
+  <div class="relative">
+    <div class="absolute inset-x-0 top-0 h-[275px] bg-gradient-to-b from-[#1D8CF8] via-[#5CB8FF] to-[#EEF4FB] dark:from-[#2C3548] dark:via-[#232A3A] dark:to-[#1A1F2B] pointer-events-none transition-colors duration-300 overflow-hidden">
+      <div class="absolute -top-12 -right-10 w-52 h-52 rounded-full bg-white/20 dark:bg-sky-400/10 blur-xl"></div>
+      <div class="absolute top-12 -left-14 w-44 h-44 rounded-full bg-sky-100/25 dark:bg-indigo-400/10 blur-xl"></div>
+    </div>
+
+    <div class="max-w-lg mx-auto relative z-10 top-hero-backdrop">
+      <!-- HEADER WITH SAME YM LOGO + PROFILE BUTTON TO THE LEFT OF THEME TOGGLE -->
+      <header class="flex justify-between items-center py-2.5 px-1 mb-2">
         <div class="flex items-center gap-3">
-          <div class="relative flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 bg-transparent select-none shrink-0">
-            <svg class="absolute w-9 h-9 sm:w-10 sm:h-10 drop-shadow-sm z-0 opacity-40" viewBox="0 0 100 100">
+          <div class="relative flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 bg-[#F8FBFF]/90 dark:bg-[#262E3F]/90 backdrop-blur-md rounded-2xl shadow-md border border-white/70 dark:border-slate-600/50 select-none shrink-0">
+            <svg class="absolute w-9 h-9 sm:w-10 sm:h-10 drop-shadow-sm z-0 opacity-35" viewBox="0 0 100 100">
               <circle cx="50" cy="50" r="46" fill="#64748b" stroke="#cbd5e1" stroke-width="2"/>
               <circle cx="50" cy="50" r="40" fill="#0f172a"/>
               <line x1="50" y1="14" x2="50" y2="20" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
@@ -198,195 +217,499 @@
               <line x1="50" y1="86" x2="50" y2="80" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
               <line x1="14" y1="50" x2="20" y2="50" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
               <line x1="50" y1="50" x2="32" y2="28" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
-              <line x1="50" y1="50" x2="70" y2="30" stroke="#818cf8" stroke-width="4" stroke-linecap="round"/>
+              <line x1="50" y1="50" x2="70" y2="30" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
               <line x1="50" y1="56" x2="50" y2="18" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
               <circle cx="50" cy="50" r="4" fill="#ef4444"/>
             </svg>
-            <span class="font-black text-xl sm:text-2xl tracking-tighter bg-gradient-to-br from-indigo-950 via-indigo-900 to-purple-900 dark:from-indigo-300 dark:via-purple-200 dark:to-indigo-100 bg-clip-text text-transparent z-10 select-none">YM</span>
+            <span class="font-black text-xl sm:text-2xl tracking-tighter bg-gradient-to-br from-sky-900 via-blue-700 to-sky-600 dark:from-sky-300 dark:via-blue-200 dark:to-indigo-200 bg-clip-text text-transparent z-10 select-none">YM</span>
           </div>
 
           <div class="flex flex-col">
-            <h1 class="text-sm sm:text-base font-extrabold bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-800 dark:from-slate-100 dark:via-indigo-200 dark:to-slate-200 bg-clip-text text-transparent leading-tight">Youssef's Shift Tracker</h1>
-            <p id="welcome-message" onclick="openNameModal()" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 cursor-pointer hover:underline tracking-wide transition-all mt-0.5">
+            <p id="welcome-message" onclick="switchView('profile')" class="text-xs font-bold text-white/95 dark:text-sky-200/90 cursor-pointer hover:underline tracking-wide transition-all drop-shadow-sm">
               Welcome, Guest 👋
             </p>
+            <h1 class="text-base sm:text-lg font-extrabold text-white dark:text-slate-100 leading-tight drop-shadow-sm">
+              Youssef's Shift Tracker
+            </h1>
           </div>
         </div>
         
         <div class="flex items-center gap-2">
-          <button id="theme-toggle-btn" onclick="toggleTheme()" class="p-2 rounded-xl bg-gradient-to-r from-slate-200 to-slate-300/80 dark:from-slate-700 dark:to-slate-800 hover:scale-105 transition-all text-sm shadow-sm border border-slate-300/60 dark:border-slate-600/60">
+          <!-- PROFILE QUICK BUTTON (ON THE LEFT OF THEME TOGGLE) -->
+          <button id="header-profile-btn" onclick="switchView('profile')" title="Profile & Contract" class="w-9 h-9 flex items-center justify-center rounded-full bg-white/30 hover:bg-white/40 dark:bg-[#2A3346]/85 dark:hover:bg-[#333E54] backdrop-blur-md transition-all text-sm shadow-sm border border-white/50 dark:border-slate-600/50 text-white">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path fill-rule="evenodd" d="M7.5 6a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM3.751 20.105a8.25 8.25 0 0116.498 0 .75.75 0 01-.437.695A18.683 18.683 0 0112 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 01-.437-.695z" clip-rule="evenodd" />
+            </svg>
+          </button>
+
+          <!-- LIGHT / DARK MODE TOGGLE -->
+          <button id="theme-toggle-btn" onclick="toggleTheme()" class="w-9 h-9 flex items-center justify-center rounded-full bg-white/30 hover:bg-white/40 dark:bg-[#2A3346]/85 dark:hover:bg-[#333E54] backdrop-blur-md transition-all text-sm shadow-sm border border-white/50 dark:border-slate-600/50 text-white">
             🌙
           </button>
-          <span class="text-xl">😉</span>
+          <span class="text-xl drop-shadow-sm">😉</span>
         </div>
       </header>
+    </div>
+  </div>
 
-      <!-- NAVIGATION TABS -->
-      <nav class="grid grid-cols-2 gap-2 bg-gradient-to-r from-slate-300/60 via-slate-200/70 to-slate-300/60 dark:from-slate-800/90 dark:via-slate-800/60 dark:to-slate-800/90 p-1.5 rounded-2xl border border-slate-300/50 dark:border-slate-700/50 shadow-inner">
-        <button id="nav-btn-home" onclick="switchView('home')" class="py-2 text-xs font-bold rounded-xl transition-all text-white bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 shadow-md shadow-indigo-500/20">
-          🏠 Home
-        </button>
-        <button id="nav-btn-weeks" onclick="switchView('weeks')" class="py-2 text-xs font-bold rounded-xl transition-all text-slate-700 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-300/50 dark:hover:bg-slate-700/40">
-          📅 Weekly Logs
-        </button>
-      </nav>
+  <!-- MAIN CONTENT AREA -->
+  <div class="max-w-lg mx-auto main-body-container relative z-10 space-y-4">
 
-      <!-- HOME VIEW -->
-      <div id="view-home" class="space-y-4">
-        <div class="bg-gradient-to-br from-slate-100/90 via-indigo-100/40 to-slate-200/60 dark:from-slate-800 dark:via-slate-800/90 dark:to-indigo-950/40 p-4 sm:p-5 rounded-2xl shadow-md border border-indigo-200/60 dark:border-indigo-900/40 transition-colors">
-          <div class="text-center mb-3">
-            <p id="current-date-display" class="text-xs text-indigo-600 dark:text-indigo-400 font-bold uppercase tracking-wider mb-1"></p>
-            <div id="punch-status" class="text-lg font-bold text-slate-700 dark:text-slate-200">Not Punched In</div>
-            
-            <div id="live-timer-container" class="hidden mt-1">
-              <span class="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold tracking-wider">Shift Elapsed:</span>
-              <div id="live-timer" class="text-2xl font-black bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent tracking-wider">00:00:00</div>
-            </div>
-          </div>
-          
-          <div id="button-row" class="mb-2">
-            <button id="punch-in-btn" onclick="punchInNow()" class="w-full bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 hover:from-emerald-600 hover:to-teal-700 active:from-emerald-700 active:to-teal-800 text-white font-bold py-3.5 px-4 rounded-xl shadow-md shadow-emerald-500/20 transition-all text-sm transform active:scale-[0.99]">
-              Punch In
-            </button>
-            
-            <button id="punch-out-btn" onclick="punchOutNow()" class="w-full bg-gradient-to-r from-rose-500 via-rose-600 to-red-600 hover:from-rose-600 hover:to-red-700 active:from-rose-700 active:to-red-800 text-white font-bold py-3.5 px-4 rounded-xl shadow-md shadow-rose-500/20 transition-all text-sm hidden transform active:scale-[0.99]">
-              Punch Out
-            </button>
-
-            <button id="reset-today-btn" onclick="clearTodayShift()" class="w-full bg-gradient-to-r from-slate-200 to-slate-300 dark:from-slate-700 dark:to-slate-800 hover:from-slate-300 hover:to-slate-400 dark:hover:from-slate-600 dark:hover:to-slate-700 text-slate-700 dark:text-slate-200 font-bold py-2.5 px-4 rounded-xl border border-slate-300/80 dark:border-slate-600 transition-all text-xs hidden shadow-sm">
-              🔄 Reset Today
-            </button>
-          </div>
-
-          <div id="punched-info-container" class="flex flex-col items-center justify-center gap-1 mt-3 text-xs font-semibold text-slate-700 dark:text-slate-300 hidden">
-            <div class="flex items-center gap-2">
-              <span id="punched-info-text"></span>
-              <button onclick="openTodayEditModal()" class="bg-slate-200/90 dark:bg-slate-700/80 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-600 font-bold text-xs transition-all flex items-center gap-1 shadow-sm">
-                ✏️ Edit
-              </button>
-            </div>
-            <p id="punch-out-restriction-text" class="text-xs font-bold text-amber-600 dark:text-amber-400 hidden mt-0.5 text-center"></p>
-          </div>
+    <!-- HOME VIEW -->
+    <div id="view-home" class="space-y-4">
+      
+      <!-- TRANSPARENT FROSTED GLASS PUNCH CARD -->
+      <div class="bg-[#F8FBFF]/65 dark:bg-[#242B3A]/65 backdrop-blur-xl p-5 rounded-[28px] shadow-[0_12px_35px_-10px_rgba(14,116,144,0.16)] dark:shadow-[0_12px_35px_-10px_rgba(10,15,28,0.55)] border border-[#DCE8F7]/90 dark:border-slate-600/45 transition-all">
+        <div class="flex items-center justify-between mb-3">
+          <span id="current-date-display" class="text-[11px] font-bold text-sky-900/85 dark:text-sky-200 bg-[#F8FBFF]/75 dark:bg-[#2D3648]/80 px-3 py-1 rounded-full border border-[#DCE8F7] dark:border-slate-600/50"></span>
+          <span id="punch-status" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#F8FBFF]/80 dark:bg-[#2D3648]/85 text-slate-700 dark:text-slate-200 border border-[#DCE8F7] dark:border-slate-600/50">Not Punched In</span>
         </div>
 
-        <div class="bg-gradient-to-br from-slate-100/90 via-slate-200/50 to-indigo-100/40 dark:from-slate-800 dark:via-slate-800 dark:to-indigo-950/30 p-3.5 sm:p-4 rounded-2xl shadow-sm border border-slate-300/60 dark:border-slate-700/60 transition-colors">
-          <div class="flex justify-between items-center mb-2.5 px-1">
-            <button type="button" onclick="selectCurrentPayPeriod()" class="text-xs sm:text-sm font-extrabold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider select-none bg-transparent border-0 p-0 m-0 outline-none focus:outline-none active:outline-none">
-              Pay Period (16th - 15th)
-            </button>
-            <span class="text-[10px] text-slate-500 font-semibold tracking-wide flex items-center gap-1">👈 Slide 👉</span>
+        <div class="text-center my-3">
+          <div id="live-timer-container" class="hidden">
+            <div class="flex items-baseline justify-center gap-2">
+              <div id="live-timer" class="text-4xl sm:text-[42px] font-black text-slate-800 dark:text-slate-100 tracking-tight tabular-nums">00:00:00</div>
+              <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Worked day</span>
+            </div>
           </div>
+
+          <div id="idle-hero-display" class="py-1">
+            <div class="flex items-baseline justify-center gap-2">
+              <span id="hero-clock-placeholder" class="text-4xl sm:text-[42px] font-black text-slate-800/90 dark:text-slate-100 tracking-tight tabular-nums">00:00:00</span>
+              <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Shift timer</span>
+            </div>
+          </div>
+        </div>
+        
+        <div id="button-row" class="mt-3">
+          <button id="punch-in-btn" onclick="punchInNow()" class="w-full bg-[#0A84FF] hover:bg-[#0070E0] active:bg-[#005BB5] dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 text-white font-bold py-3.5 px-5 rounded-full shadow-lg shadow-sky-500/25 dark:shadow-sky-950/50 transition-all text-sm transform active:scale-[0.99]">
+            Punch In
+          </button>
           
-          <div id="pay-period-slider" class="flex gap-2 overflow-x-auto pb-1 snap-x snap-mandatory scrollbar-none scroll-smooth">
+          <button id="punch-out-btn" onclick="punchOutNow()" class="w-full bg-gradient-to-r from-rose-500 to-red-600 hover:from-rose-600 hover:to-red-700 text-white font-bold py-3.5 px-5 rounded-full shadow-lg shadow-rose-500/25 transition-all text-sm hidden transform active:scale-[0.99]">
+            Punch Out
+          </button>
+
+          <button id="reset-today-btn" onclick="clearTodayShift()" class="w-full bg-[#F8FBFF]/85 dark:bg-[#2D3648]/90 hover:bg-[#F8FBFF] dark:hover:bg-[#354055] text-slate-700 dark:text-slate-200 font-bold py-3 px-4 rounded-full border border-[#DCE8F7] dark:border-slate-600/60 transition-all text-xs hidden shadow-sm">
+            🔄 Reset Today
+          </button>
+        </div>
+
+        <!-- Subtle Mini Status Tiles inside Glass Card -->
+        <div id="punched-info-container" class="hidden mt-3.5 pt-3 border-t border-sky-200/60 dark:border-slate-600/50">
+          <div class="flex items-center justify-between gap-2 bg-[#F8FBFF]/80 dark:bg-[#2A3346]/85 px-3.5 py-2.5 rounded-2xl border border-[#DCE8F7] dark:border-slate-600/50">
+            <span id="punched-info-text" class="text-xs font-bold text-slate-700 dark:text-slate-200"></span>
+            <button onclick="openTodayEditModal()" class="bg-sky-100/80 hover:bg-sky-200/80 dark:bg-sky-900/50 dark:hover:bg-sky-800/60 text-sky-700 dark:text-sky-300 px-2.5 py-1 rounded-xl font-bold text-[11px] transition-all flex items-center gap-1 shrink-0">
+              ✏️ Edit
+            </button>
           </div>
+          <p id="punch-out-restriction-text" class="text-[11px] font-bold text-amber-600 dark:text-amber-400 hidden mt-2 text-center"></p>
+        </div>
+      </div>
+
+      <!-- PAY PERIOD SELECTOR -->
+      <div class="bg-[#F8FBFF] dark:bg-[#242B3A] p-4 rounded-3xl shadow-[0_4px_20px_-4px_rgba(15,23,42,0.05)] dark:shadow-none border border-[#DCE8F7] dark:border-slate-700/60 transition-colors">
+        <div class="flex justify-between items-center mb-2.5 px-1">
+          <button type="button" onclick="selectCurrentPayPeriod()" class="text-xs font-extrabold text-slate-800 dark:text-slate-200 tracking-wide select-none bg-transparent border-0 p-0 m-0 outline-none flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#0A84FF] dark:bg-sky-400"></span>
+            Pay Period (16th - 15th)
+          </button>
+          <span class="text-[10px] text-slate-400 dark:text-slate-400 font-semibold">Slide →</span>
+        </div>
+        
+        <div id="pay-period-slider" class="flex gap-2 overflow-x-auto pb-1 snap-x snap-mandatory scrollbar-none scroll-smooth">
+        </div>
+      </div>
+
+      <!-- CLEAN MODERN CALCULATIONS / SUMMARY GRID -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Period Overview</h2>
+          <span class="text-[10px] font-semibold text-slate-400 dark:text-slate-500">Tap card to highlight</span>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
-          <div id="card-spent" onclick="selectSummaryCard('spent')" class="p-3.5 rounded-2xl text-center cursor-pointer transition-all duration-200 select-none">
-            <p id="card-spent-title" class="text-xs font-bold uppercase tracking-wider transition-colors">Spent</p>
-            <p id="period-spent" class="text-xl font-black mt-1 transition-colors">00:00</p>
+          <div id="card-spent" onclick="selectSummaryCard('spent')" class="p-4 rounded-3xl cursor-pointer transition-all duration-200 select-none">
+            <div class="flex items-center justify-between mb-1.5">
+              <p id="card-spent-title" class="text-[11px] font-bold uppercase tracking-wider transition-colors">Spent</p>
+              <span id="card-spent-icon" class="text-xs opacity-80">⏱️</span>
+            </div>
+            <p id="period-spent" class="text-2xl font-black tracking-tight tabular-nums transition-colors">00:00</p>
+            <p id="card-spent-sub" class="text-[10px] font-semibold mt-1 opacity-75">Total logged hours</p>
           </div>
 
-          <div id="card-needed" onclick="selectSummaryCard('needed')" class="p-3.5 rounded-2xl text-center cursor-pointer transition-all duration-200 select-none">
-            <p id="card-needed-title" class="text-xs font-bold uppercase tracking-wider transition-colors">Needed</p>
-            <p id="period-needed" class="text-xl font-black mt-1 transition-colors">00:00</p>
+          <div id="card-needed" onclick="selectSummaryCard('needed')" class="p-4 rounded-3xl cursor-pointer transition-all duration-200 select-none">
+            <div class="flex items-center justify-between mb-1.5">
+              <p id="card-needed-title" class="text-[11px] font-bold uppercase tracking-wider transition-colors">Needed</p>
+              <span id="card-needed-icon" class="text-xs opacity-80">🎯</span>
+            </div>
+            <p id="period-needed" class="text-2xl font-black tracking-tight tabular-nums transition-colors">00:00</p>
+            <p id="card-needed-sub" class="text-[10px] font-semibold mt-1 opacity-75">Contract target</p>
           </div>
 
-          <div id="card-total" onclick="selectSummaryCard('total')" class="p-3.5 rounded-2xl text-center cursor-pointer transition-all duration-200 select-none">
-            <p id="card-total-title" class="text-xs font-bold uppercase tracking-wider transition-colors">Total Balance</p>
-            <p id="period-balance" class="text-xl font-black mt-1 transition-colors">00:00</p>
+          <div id="card-total" onclick="selectSummaryCard('total')" class="p-4 rounded-3xl cursor-pointer transition-all duration-200 select-none">
+            <div class="flex items-center justify-between mb-1.5">
+              <p id="card-total-title" class="text-[11px] font-bold uppercase tracking-wider transition-colors">Total Balance</p>
+              <span id="card-total-icon" class="text-xs opacity-80">📊</span>
+            </div>
+            <p id="period-balance" class="text-2xl font-black tracking-tight tabular-nums transition-colors">00:00</p>
+            <p id="card-total-sub" class="text-[10px] font-semibold mt-1 opacity-75">Full period net</p>
           </div>
 
-          <div id="card-punched" onclick="selectSummaryCard('punched')" class="p-3.5 rounded-2xl text-center cursor-pointer transition-all duration-200 select-none">
-            <p id="card-punched-title" class="text-xs font-bold uppercase tracking-wider transition-colors">Punched Balance</p>
-            <p id="punched-balance" class="text-xl font-black mt-1 transition-colors">00:00</p>
+          <div id="card-punched" onclick="selectSummaryCard('punched')" class="p-4 rounded-3xl cursor-pointer transition-all duration-200 select-none">
+            <div class="flex items-center justify-between mb-1.5">
+              <p id="card-punched-title" class="text-[11px] font-bold uppercase tracking-wider transition-colors">Punched Balance</p>
+              <span id="card-punched-icon" class="text-xs opacity-80">⚡</span>
+            </div>
+            <p id="punched-balance" class="text-2xl font-black tracking-tight tabular-nums transition-colors">00:00</p>
+            <p id="card-punched-sub" class="text-[10px] font-semibold mt-1 opacity-75">Completed shifts</p>
           </div>
         </div>
       </div>
 
-      <!-- WEEKLY LOGS VIEW -->
-      <div id="view-weeks" class="hidden space-y-4">
-        <div class="bg-gradient-to-br from-slate-100/90 via-slate-200/50 to-indigo-100/40 dark:from-slate-800 dark:via-slate-800 dark:to-indigo-950/40 p-4 rounded-2xl shadow-md border border-slate-300/60 dark:border-slate-700/60 transition-colors">
-          <div id="weekly-tabs" class="flex gap-2 overflow-x-auto pb-2 mb-3 border-b border-slate-300/60 dark:border-slate-700">
-          </div>
+      <!-- SUBTLE DESIGNER SIGNATURE -->
+      <div class="pt-1 pb-2 text-center select-none">
+        <p class="text-[10px] font-bold tracking-widest uppercase text-slate-400 dark:text-slate-500">
+          Designed by Youssef Mahmoud
+        </p>
+      </div>
+    </div>
 
-          <div id="weekly-summary-card" class="bg-gradient-to-r from-slate-200/80 via-indigo-100/50 to-slate-200/80 dark:from-slate-900 dark:via-indigo-950/40 dark:to-slate-900 border border-indigo-200/60 dark:border-slate-700 p-3 rounded-xl mb-3 flex justify-between items-center text-xs shadow-inner">
-            <div><span class="text-slate-500 dark:text-slate-400 font-medium">Spent:</span> <strong id="week-spent" class="text-indigo-700 dark:text-indigo-400">00:00</strong></div>
-            <div><span class="text-slate-500 dark:text-slate-400 font-medium">Needed:</span> <strong id="week-needed" class="text-slate-800 dark:text-slate-200">00:00</strong></div>
-            <div><span class="text-slate-500 dark:text-slate-400 font-medium">Balance:</span> <strong id="week-balance" class="text-slate-700 dark:text-slate-300">00:00</strong></div>
-          </div>
+    <!-- WEEKLY LOGS VIEW -->
+    <div id="view-weeks" class="hidden space-y-4">
+      <div class="bg-[#F8FBFF] dark:bg-[#242B3A] p-4 rounded-3xl shadow-[0_4px_20px_-4px_rgba(15,23,42,0.05)] dark:shadow-none border border-[#DCE8F7] dark:border-slate-700/60 transition-colors">
+        <div id="weekly-tabs" class="flex gap-2 overflow-x-auto pb-2.5 mb-3 border-b border-sky-100 dark:border-slate-700/60">
+        </div>
 
-          <div id="logs-container" class="space-y-2">
-          </div>
+        <div id="weekly-summary-card" class="bg-[#EEF4FB] dark:bg-[#1E2433] border border-[#DCE8F7] dark:border-slate-700/60 p-3.5 rounded-2xl mb-3 flex justify-between items-center text-xs">
+          <div><span class="text-slate-500 dark:text-slate-400 font-medium">Spent:</span> <strong id="week-spent" class="text-[#0A84FF] dark:text-sky-400 font-extrabold">00:00</strong></div>
+          <div><span class="text-slate-500 dark:text-slate-400 font-medium">Needed:</span> <strong id="week-needed" class="text-slate-800 dark:text-slate-200 font-extrabold">00:00</strong></div>
+          <div><span class="text-slate-500 dark:text-slate-400 font-medium">Balance:</span> <strong id="week-balance" class="text-slate-700 dark:text-slate-300 font-extrabold">00:00</strong></div>
+        </div>
+
+        <div id="logs-container" class="space-y-2.5">
         </div>
       </div>
     </div>
 
-    <!-- ANCHORED BOTTOM DATA CONTROLS -->
-    <footer class="mt-6 pt-3 border-t border-slate-300/70 dark:border-slate-800 bg-slate-100/60 dark:bg-slate-900/40 backdrop-blur-sm p-3 rounded-2xl shadow-sm space-y-3">
-      <p class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 dark:text-slate-500 text-center">
-        Data Controls & Backups
-      </p>
+    <!-- PROFILE VIEW (OPENED FROM LEFT TAB OR HEADER PROFILE ICON) -->
+    <div id="view-profile" class="hidden space-y-4">
+      <div class="bg-[#F8FBFF] dark:bg-[#242B3A] p-5 rounded-3xl shadow-[0_4px_20px_-4px_rgba(15,23,42,0.05)] dark:shadow-none border border-[#DCE8F7] dark:border-slate-700/60 space-y-4 transition-colors">
+        
+        <!-- Profile Identity Banner -->
+        <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-[#EEF4FB] dark:bg-[#1E2433] border border-[#DCE8F7] dark:border-slate-700/60">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0A84FF] to-[#38BDF8] dark:from-sky-500 dark:to-blue-600 text-white dark:text-slate-950 flex items-center justify-center font-black text-lg shadow-sm shrink-0">
+            <span id="profile-avatar-initials">YM</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <h2 id="profile-card-name" class="text-base font-extrabold text-slate-900 dark:text-slate-100 truncate">Guest</h2>
+            <div class="flex items-center gap-2 mt-0.5 flex-wrap">
+              <span id="profile-card-id-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-100/90 dark:bg-sky-950/80 text-[#0A84FF] dark:text-sky-300">
+                ID: Not Set
+              </span>
+              <span id="profile-card-contract-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100/90 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300">
+                5 Days / Week
+              </span>
+            </div>
+          </div>
+        </div>
 
-      <div class="grid grid-cols-3 gap-2 text-xs">
-        <button onclick="exportAllPeriodsToExcel()" class="flex flex-col items-center justify-center p-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition-all shadow-sm active:scale-95 text-center">
-          <span class="text-base mb-0.5">📊</span>
-          <span class="text-[11px]">Excel Export</span>
+        <!-- Name & ID Inputs -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1.5">Your Name</label>
+            <input type="text" id="profile-name-input" placeholder="Enter your name..." class="w-full bg-[#EEF4FB] dark:bg-[#1E2433] border border-[#DCE8F7] dark:border-slate-700 p-2.5 rounded-2xl font-bold text-slate-800 dark:text-slate-100 text-sm focus:ring-2 focus:ring-[#0A84FF] dark:focus:ring-sky-400 outline-none transition">
+          </div>
+          <div>
+            <label class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1.5">Work / Employee ID</label>
+            <input type="text" id="profile-id-input" placeholder="e.g. 104582" class="w-full bg-[#EEF4FB] dark:bg-[#1E2433] border border-[#DCE8F7] dark:border-slate-700 p-2.5 rounded-2xl font-bold text-slate-800 dark:text-slate-100 text-sm focus:ring-2 focus:ring-[#0A84FF] dark:focus:ring-sky-400 outline-none transition">
+          </div>
+        </div>
+
+        <!-- Contract Type (3, 4, 5 Days) -->
+        <div>
+          <label class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1.5">Contract Type</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" id="profile-contract-btn-3" onclick="selectProfileContractDays(3)" class="py-2.5 rounded-xl font-extrabold text-xs transition-all">
+              3 Days
+            </button>
+            <button type="button" id="profile-contract-btn-4" onclick="selectProfileContractDays(4)" class="py-2.5 rounded-xl font-extrabold text-xs transition-all">
+              4 Days
+            </button>
+            <button type="button" id="profile-contract-btn-5" onclick="selectProfileContractDays(5)" class="py-2.5 rounded-xl font-extrabold text-xs transition-all">
+              5 Days
+            </button>
+          </div>
+        </div>
+
+        <!-- Attendance Workdays Selector -->
+        <div>
+          <div class="flex justify-between items-center mb-1.5">
+            <label id="profile-workdays-label" class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Select 5 Workdays</label>
+            <span id="profile-workdays-badge" class="text-[11px] font-extrabold text-[#0A84FF] dark:text-sky-400">5 / 5 selected</span>
+          </div>
+          <div id="profile-workdays-grid" class="grid grid-cols-7 gap-1.5">
+          </div>
+          <p id="profile-workdays-error" class="hidden text-[11px] font-bold text-rose-600 dark:text-rose-400 mt-1.5 text-center">
+            Please select exact workdays matching your contract.
+          </p>
+        </div>
+
+        <button onclick="saveProfileTab()" class="w-full bg-[#0A84FF] hover:bg-[#0070E0] dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 text-white font-bold py-3 px-4 rounded-2xl shadow-md text-xs transition-all transform active:scale-[0.98]">
+          Save Profile & Schedule 🚀
         </button>
 
-        <button onclick="exportData()" class="flex flex-col items-center justify-center p-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition-all shadow-sm active:scale-95 text-center">
-          <span class="text-base mb-0.5">📤</span>
-          <span class="text-[11px]">Backup JSON</span>
-        </button>
-
-        <button onclick="openJsonTextImportModal()" class="flex flex-col items-center justify-center p-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold transition-all shadow-sm active:scale-95 text-center">
-          <span class="text-base mb-0.5">📥</span>
-          <span class="text-[11px]">Import File</span>
-        </button>
+        <div class="pt-1 text-center select-none">
+          <p class="text-[10px] font-bold tracking-widest uppercase text-slate-400 dark:text-slate-500">
+            Designed by Youssef Mahmoud
+          </p>
+        </div>
       </div>
+    </div>
 
-      <div class="pt-2 border-t border-slate-200/60 dark:border-slate-800/60 text-center select-none">
-        <p class="text-[11px] font-extrabold tracking-widest uppercase bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-800 dark:from-indigo-400 dark:via-purple-400 dark:to-indigo-300 bg-clip-text text-transparent opacity-85 hover:opacity-100 transition-opacity">
-          Designed by Youssef Mahmoud
-        </p>
+    <!-- DATA & BACKUPS VIEW (OPENED FROM RIGHT DOCK TAB) -->
+    <div id="view-data" class="hidden space-y-4">
+      <div class="bg-[#F8FBFF] dark:bg-[#242B3A] p-5 rounded-3xl shadow-[0_4px_20px_-4px_rgba(15,23,42,0.05)] dark:shadow-none border border-[#DCE8F7] dark:border-slate-700/60 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-800 dark:text-slate-100">Data Controls & Backups</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Export Excel sheets or manage JSON backups</p>
+          </div>
+          <button onclick="switchView('profile')" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-sky-100/80 dark:bg-sky-900/40 text-[#0A84FF] dark:text-sky-300 border border-sky-200/70 dark:border-sky-700/50">
+            👤 Profile
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2.5">
+          <button onclick="exportAllPeriodsToExcel()" class="flex items-center justify-between p-3.5 rounded-2xl bg-[#EEF4FB] hover:bg-sky-100/70 dark:bg-[#1E2433] dark:hover:bg-[#2A3346] border border-[#DCE8F7] dark:border-slate-700/60 transition-all text-left group">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg">📊</span>
+              <div>
+                <div class="text-xs font-extrabold text-slate-800 dark:text-slate-100">Excel Export (.xlsx)</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">Download all pay periods formatted</div>
+              </div>
+            </div>
+            <span class="text-slate-400 group-hover:translate-x-0.5 transition-transform">→</span>
+          </button>
+
+          <button onclick="exportData()" class="flex items-center justify-between p-3.5 rounded-2xl bg-[#EEF4FB] hover:bg-sky-100/70 dark:bg-[#1E2433] dark:hover:bg-[#2A3346] border border-[#DCE8F7] dark:border-slate-700/60 transition-all text-left group">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-sky-100 dark:bg-sky-950/70 text-[#0A84FF] dark:text-sky-400 flex items-center justify-center text-lg">📤</span>
+              <div>
+                <div class="text-xs font-extrabold text-slate-800 dark:text-slate-100">Backup JSON</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">Save or share full data backup</div>
+              </div>
+            </div>
+            <span class="text-slate-400 group-hover:translate-x-0.5 transition-transform">→</span>
+          </button>
+
+          <button onclick="openJsonTextImportModal()" class="flex items-center justify-between p-3.5 rounded-2xl bg-[#EEF4FB] hover:bg-sky-100/70 dark:bg-[#1E2433] dark:hover:bg-[#2A3346] border border-[#DCE8F7] dark:border-slate-700/60 transition-all text-left group">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-lg">📥</span>
+              <div>
+                <div class="text-xs font-extrabold text-slate-800 dark:text-slate-100">Import & Restore</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">Restore from .json file or text</div>
+              </div>
+            </div>
+            <span class="text-slate-400 group-hover:translate-x-0.5 transition-transform">→</span>
+          </button>
+        </div>
+
+        <div class="pt-2 text-center select-none">
+          <p class="text-[10px] font-bold tracking-widest uppercase text-slate-400 dark:text-slate-500">
+            Designed by Youssef Mahmoud
+          </p>
+        </div>
       </div>
-    </footer>
+    </div>
 
   </div>
 
-  <!-- USER NAME MODAL -->
-  <div id="name-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50 modal-container">
-    <div class="bg-gradient-to-br from-slate-100 via-slate-200/80 to-indigo-100/60 dark:from-slate-800 dark:via-slate-800 dark:to-indigo-950/60 p-6 rounded-3xl shadow-2xl w-full max-w-sm border border-indigo-200 dark:border-indigo-900/50 transition-colors">
+  <!-- FLOATING BOTTOM PILL NAVIGATION DOCK: [Profile] [Logs] [Home (Center)] [Backup] -->
+  <div class="fixed inset-x-0 z-40 floating-dock-wrapper pointer-events-none">
+    <div class="max-w-sm mx-auto pointer-events-auto">
+      <nav class="flex items-center justify-between bg-[#F8FBFF]/90 dark:bg-[#242B3A]/90 backdrop-blur-xl px-2.5 py-2 rounded-full shadow-[0_10px_30px_-5px_rgba(15,23,42,0.14)] dark:shadow-[0_10px_30px_-5px_rgba(10,15,28,0.65)] border border-[#DCE8F7] dark:border-slate-600/50">
+        
+        <!-- 1. PROFILE TAB (FAR LEFT) -->
+        <button id="nav-btn-profile" onclick="switchView('profile')" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" d="M7.5 6a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM3.751 20.105a8.25 8.25 0 0116.498 0 .75.75 0 01-.437.695A18.683 18.683 0 0112 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 01-.437-.695z" clip-rule="evenodd" />
+          </svg>
+          <span id="nav-label-profile" class="hidden">Profile</span>
+        </button>
+
+        <!-- 2. WEEKLY LOGS TAB (LEFT OF HOME) -->
+        <button id="nav-btn-weeks" onclick="switchView('weeks')" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="3" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span id="nav-label-weeks" class="hidden">Logs</span>
+        </button>
+
+        <!-- 3. HOME TAB (CENTER) -->
+        <button id="nav-btn-home" onclick="switchView('home')" class="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-extrabold transition-all bg-[#0A84FF] text-white dark:bg-sky-500 dark:text-slate-950 shadow-sm">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M11.47 3.84a.75.75 0 011.06 0l8.69 8.69a.75.75 0 101.06-1.06l-8.689-8.69a2.25 2.25 0 00-3.182 0l-8.69 8.69a.75.75 0 001.061 1.06l8.69-8.69z" />
+            <path d="M12 5.432l8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 01-.75-.75v-4.5a.75.75 0 00-.75-.75h-3a.75.75 0 00-.75.75V21a.75.75 0 01-.75.75H5.625a1.875 1.875 0 01-1.875-1.875v-6.198a2.29 2.29 0 00.091-.086L12 5.43z" />
+          </svg>
+          <span id="nav-label-home">Home</span>
+        </button>
+
+        <!-- 4. DATA & BACKUP TAB (RIGHT OF HOME) -->
+        <button id="nav-btn-data" onclick="switchView('data')" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span id="nav-label-data" class="hidden">Backup</span>
+        </button>
+
+      </nav>
+    </div>
+  </div>
+
+  <!-- FIRST-TIME ONBOARDING PROFILE MODAL -->
+  <div id="name-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50 modal-container">
+    <div class="bg-[#F8FBFF] dark:bg-[#242B3A] p-6 rounded-3xl shadow-2xl w-full max-w-sm border border-[#DCE8F7] dark:border-slate-700 transition-colors">
       <div class="text-center mb-4">
-        <span class="text-3xl mb-2 block">👋</span>
-        <h3 class="font-extrabold text-lg bg-gradient-to-r from-slate-800 to-indigo-900 dark:from-slate-100 dark:to-indigo-200 bg-clip-text text-transparent">Welcome to Shift Tracker</h3>
-        <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Please enter your name to personalize your app experience.</p>
+        <span class="text-3xl mb-1.5 block">👋</span>
+        <h3 class="font-extrabold text-lg text-slate-900 dark:text-slate-100">Profile & Contract Setup</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Enter your name, ID, contract type, and working days.</p>
       </div>
 
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+        <div>
+          <label class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1">Your Name</label>
+          <input type="text" id="user-name-input" placeholder="Your name..." class="w-full bg-[#EEF4FB] dark:bg-[#1E2433] border border-[#DCE8F7] dark:border-slate-700 p-2.5 rounded-2xl font-bold text-slate-800 dark:text-slate-100 text-sm focus:ring-2 focus:ring-[#0A84FF] dark:focus:ring-sky-400 outline-none transition text-center">
+        </div>
+        <div>
+          <label class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1">Work ID</label>
+          <input type="text" id="user-id-input" placeholder="e.g. 104582" class="w-full bg-[#EEF4FB] dark:bg-[#1E2433] border border-[#DCE8F7] dark:border-slate-700 p-2.5 rounded-2xl font-bold text-slate-800 dark:text-slate-100 text-sm focus:ring-2 focus:ring-[#0A84FF] dark:focus:ring-sky-400 outline-none transition text-center">
+        </div>
+      </div>
+
+      <!-- STEP 1: CONTRACT TYPE (3, 4, OR 5 DAYS) -->
+      <div class="mb-4">
+        <label class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1.5">Contract Type</label>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" id="contract-btn-3" onclick="selectContractDays(3)" class="py-2 rounded-xl font-extrabold text-xs transition-all">
+            3 Days
+          </button>
+          <button type="button" id="contract-btn-4" onclick="selectContractDays(4)" class="py-2 rounded-xl font-extrabold text-xs transition-all">
+            4 Days
+          </button>
+          <button type="button" id="contract-btn-5" onclick="selectContractDays(5)" class="py-2 rounded-xl font-extrabold text-xs transition-all">
+            5 Days
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2: SELECT WORKDAYS MATCHING CONTRACT COUNT -->
       <div class="mb-5">
-        <input type="text" id="user-name-input" placeholder="Enter your name..." class="w-full bg-slate-200/80 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 p-3 rounded-xl font-bold text-slate-800 dark:text-slate-100 text-sm focus:ring-2 focus:ring-indigo-500 outline-none transition shadow-sm text-center">
+        <div class="flex justify-between items-center mb-1.5">
+          <label id="workdays-selector-label" class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Select 5 Workdays</label>
+          <span id="workdays-count-badge" class="text-[11px] font-extrabold text-[#0A84FF] dark:text-sky-400">5 / 5 selected</span>
+        </div>
+        <div id="workdays-selector-grid" class="grid grid-cols-7 gap-1.5">
+        </div>
+        <p id="workdays-error-msg" class="hidden text-[11px] font-bold text-rose-600 dark:text-rose-400 mt-1.5 text-center">
+          Please select exact workdays matching your contract.
+        </p>
       </div>
 
-      <button onclick="saveUserName()" class="w-full bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold py-3 px-4 rounded-xl shadow-md shadow-indigo-500/20 text-xs transition-all transform active:scale-[0.98]">
-        Get Started 🚀
+      <button onclick="saveUserName()" class="w-full bg-[#0A84FF] hover:bg-[#0070E0] dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 text-white font-bold py-3 px-4 rounded-2xl shadow-md text-xs transition-all transform active:scale-[0.98]">
+        Save & Continue 🚀
       </button>
     </div>
   </div>
 
+  <!-- CONTRACT CHANGE SCOPE CONFIRMATION MODAL -->
+  <div id="contract-scope-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm hidden flex items-center justify-center p-4 z-[60] modal-container">
+    <div class="bg-[#F8FBFF] dark:bg-[#242B3A] p-6 rounded-3xl shadow-2xl w-full max-w-sm border border-[#DCE8F7] dark:border-slate-700 transition-colors">
+      <div class="text-center mb-4">
+        <span class="text-3xl mb-1.5 block">📅</span>
+        <h3 class="font-extrabold text-lg text-slate-900 dark:text-slate-100">Apply Contract Change?</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
+          Do you want to apply this new schedule to your <strong class="text-slate-800 dark:text-slate-200">past periods</strong> as well, or only <strong class="text-[#0A84FF] dark:text-sky-400">from today onward</strong>?
+        </p>
+      </div>
+
+      <div class="space-y-2.5">
+        <button onclick="confirmContractScope('future')" class="w-full text-left p-3.5 rounded-2xl bg-[#EEF4FB] hover:bg-sky-100/80 dark:bg-[#1E2433] dark:hover:bg-[#2B3447] border border-[#0A84FF]/40 dark:border-sky-500/40 transition-all">
+          <div class="text-xs font-extrabold text-[#0A84FF] dark:text-sky-400 flex items-center justify-between">
+            <span>⏭️ From Today Onward (Recommended)</span>
+          </div>
+          <p class="text-[11px] text-slate-600 dark:text-slate-400 mt-1">
+            Keep all past logs & calculations unchanged. Apply only starting today.
+          </p>
+        </button>
+
+        <button onclick="confirmContractScope('all')" class="w-full text-left p-3.5 rounded-2xl bg-[#EEF4FB] hover:bg-amber-50 dark:bg-[#1E2433] dark:hover:bg-[#2B3447] border border-[#DCE8F7] dark:border-slate-700 transition-all">
+          <div class="text-xs font-extrabold text-slate-800 dark:text-slate-200 flex items-center justify-between">
+            <span>🔄 Apply to All Past & Future</span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+            Recalculate all previous periods using the new contract & workdays.
+          </p>
+        </button>
+
+        <button onclick="cancelContractScope()" class="w-full py-2.5 rounded-2xl text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-all">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- EDIT MODAL -->
-  <div id="edit-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50 modal-container">
-    <div class="bg-gradient-to-br from-slate-100 via-slate-200/80 to-indigo-100/60 dark:from-slate-800 dark:via-slate-800 dark:to-indigo-950/60 p-6 rounded-3xl shadow-2xl w-full max-w-sm border border-indigo-200 dark:border-indigo-900/50 transition-colors">
+  <div id="edit-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50 modal-container">
+    <div class="bg-[#F8FBFF] dark:bg-[#242B3A] p-6 rounded-3xl shadow-2xl w-full max-w-sm border border-[#DCE8F7] dark:border-slate-700 transition-colors">
       <div class="flex justify-between items-center mb-4">
-        <h3 class="font-extrabold text-lg bg-gradient-to-r from-slate-800 to-indigo-900 dark:from-slate-100 dark:to-indigo-200 bg-clip-text text-transparent" id="modal-title">Edit Entry</h3>
-        <button onclick="closeModal()" class="text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 font-bold p-1">✕</button>
+        <h3 class="font-extrabold text-lg text-slate-900 dark:text-slate-100" id="modal-title">Edit Entry</h3>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 font-bold p-1">✕</button>
       </div>
       
       <input type="hidden" id="edit-date">
 
-      <div class="mb-4 bg-gradient-to-r from-purple-200/70 via-purple-100/60 to-indigo-200/70 dark:from-purple-950/60 dark:via-purple-900/40 dark:to-indigo-950/60 p-3 rounded-xl border border-purple-300/80 dark:border-purple-800/60 flex items-center justify-between shadow-sm">
-        <label for="edit-holiday" class="text-xs font-bold text-purple-950 dark:text-purple-200 cursor-pointer flex items-center gap-1.5">
+      <!-- OFF-DAY SWAP CHECKPOINT & MODE (VISIBLE ONLY FOR NON-CONTRACT OFF DAYS) -->
+      <div id="swap-day-wrapper" class="hidden mb-4 bg-sky-100/70 dark:bg-[#1E2433] p-3 rounded-2xl border border-sky-200/80 dark:border-slate-700 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <label for="edit-swap-day" class="text-xs font-bold text-sky-950 dark:text-slate-200 cursor-pointer flex flex-col">
+            <span class="flex items-center gap-1.5">🔄 Swap Day</span>
+            <span class="text-[10px] text-sky-700 dark:text-slate-400 font-semibold mt-0.5">Count this off day as a regular workday</span>
+          </label>
+          <input type="checkbox" id="edit-swap-day" onchange="toggleSwapDayInput()" class="w-4 h-4 text-[#0A84FF] rounded focus:ring-[#0A84FF] cursor-pointer shrink-0 ml-2">
+        </div>
+
+        <div id="swap-options-container" class="hidden pt-2 border-t border-sky-200/70 dark:border-slate-700 space-y-2">
+          <div class="grid grid-cols-2 gap-1.5 bg-sky-200/50 dark:bg-[#2A3346] p-1 rounded-xl">
+            <button type="button" id="swap-mode-exam-btn" onclick="setSwapMode('exam')" class="py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all">
+              📝 Auto (Exam Day)
+            </button>
+            <button type="button" id="swap-mode-manual-btn" onclick="setSwapMode('manual')" class="py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all">
+              📅 Specific Day
+            </button>
+          </div>
+
+          <p id="swap-exam-hint" class="text-[10px] text-sky-800 dark:text-slate-400 font-semibold px-1">
+            Automatically replaces any unpunched workday in this week.
+          </p>
+
+          <div id="swap-target-container" class="hidden">
+            <label for="edit-swap-target" class="text-[11px] font-bold text-sky-900 dark:text-slate-300 block mb-1">Swap instead of:</label>
+            <select id="edit-swap-target" class="w-full bg-[#F8FBFF] dark:bg-[#2A3346] border border-sky-200 dark:border-slate-600 p-2 rounded-xl font-bold text-slate-800 dark:text-slate-100 text-xs focus:ring-2 focus:ring-[#0A84FF] outline-none transition">
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- HOLIDAY CHECKPOINT (VISIBLE ONLY FOR CONTRACT WORKDAYS) -->
+      <div id="holiday-field-wrapper" class="mb-4 bg-purple-100/60 dark:bg-[#1E2433] p-3 rounded-2xl border border-purple-200/80 dark:border-slate-700 flex items-center justify-between">
+        <label for="edit-holiday" class="text-xs font-bold text-purple-950 dark:text-slate-200 cursor-pointer flex items-center gap-1.5">
           <span>🎉 Mark as Holiday</span>
-          <span class="text-[10px] text-purple-700 dark:text-purple-300 font-semibold">(07:00 Credited)</span>
+          <span class="text-[10px] text-purple-700 dark:text-slate-400 font-semibold">(07:00 Credited)</span>
         </label>
         <input type="checkbox" id="edit-holiday" onchange="toggleHolidayInput()" class="w-4 h-4 text-purple-600 rounded focus:ring-purple-500 cursor-pointer">
       </div>
@@ -394,14 +717,14 @@
       <div class="mb-4" id="in-field-wrapper">
         <label class="text-xs text-slate-600 dark:text-slate-400 font-bold block mb-1">Punch In Time</label>
         <div class="grid grid-cols-3 gap-2">
-          <select id="edit-in-hour" onchange="autoSetAMPM('in')" class="bg-slate-200/80 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 p-2.5 rounded-xl font-bold text-slate-800 dark:text-slate-100 text-sm focus:ring-2 focus:ring-indigo-500 outline-none transition shadow-sm">
+          <select id="edit-in-hour" onchange="autoSetAMPM('in')" class="bg-[#EEF4FB] dark:bg-[#1E2433] border border-[#DCE8F7] dark:border-slate-700 p-2.5 rounded-xl font-bold text-slate-800 dark:text-slate-100 text-sm focus:ring-2 focus:ring-[#0A84FF] outline-none transition">
             <option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option>
             <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
           </select>
-          <select id="edit-in-min" class="bg-slate-200/80 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 p-2.5 rounded-xl font-bold text-slate-800 dark:text-slate-100 text-sm focus:ring-2 focus:ring-indigo-500 outline-none transition shadow-sm">
+          <select id="edit-in-min" class="bg-[#EEF4FB] dark:bg-[#1E2433] border border-[#DCE8F7] dark:border-slate-700 p-2.5 rounded-xl font-bold text-slate-800 dark:text-slate-100 text-sm focus:ring-2 focus:ring-[#0A84FF] outline-none transition">
             <option value="00">00</option><option value="15">15</option><option value="30">30</option><option value="45">45</option>
           </select>
-          <select id="edit-in-ampm" class="bg-slate-200/80 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 p-2.5 rounded-xl font-bold text-slate-800 dark:text-slate-100 text-sm focus:ring-2 focus:ring-indigo-500 outline-none transition shadow-sm">
+          <select id="edit-in-ampm" class="bg-[#EEF4FB] dark:bg-[#1E2433] border border-[#DCE8F7] dark:border-slate-700 p-2.5 rounded-xl font-bold text-slate-800 dark:text-slate-100 text-sm focus:ring-2 focus:ring-[#0A84FF] outline-none transition">
             <option value="AM">AM</option><option value="PM">PM</option>
           </select>
         </div>
@@ -411,30 +734,30 @@
         <div class="flex items-center justify-between mb-1">
           <label class="text-xs text-slate-600 dark:text-slate-400 font-bold">Punch Out Time</label>
           <label class="text-[11px] text-slate-700 dark:text-slate-300 flex items-center gap-1 cursor-pointer font-bold">
-            <input type="checkbox" id="edit-has-out" onchange="toggleOutInput()" class="w-3.5 h-3.5 text-indigo-600 rounded cursor-pointer">
+            <input type="checkbox" id="edit-has-out" onchange="toggleOutInput()" class="w-3.5 h-3.5 text-[#0A84FF] rounded cursor-pointer">
             <span>Set Punch Out</span>
           </label>
         </div>
 
         <div class="grid grid-cols-3 gap-2">
-          <select id="edit-out-hour" onchange="autoSetAMPM('out')" class="bg-slate-200/80 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 p-2.5 rounded-xl font-bold text-slate-800 dark:text-slate-100 text-sm focus:ring-2 focus:ring-indigo-500 outline-none transition shadow-sm">
+          <select id="edit-out-hour" onchange="autoSetAMPM('out')" class="bg-[#EEF4FB] dark:bg-[#1E2433] border border-[#DCE8F7] dark:border-slate-700 p-2.5 rounded-xl font-bold text-slate-800 dark:text-slate-100 text-sm focus:ring-2 focus:ring-[#0A84FF] outline-none transition">
             <option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option>
             <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
           </select>
-          <select id="edit-out-min" class="bg-slate-200/80 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 p-2.5 rounded-xl font-bold text-slate-800 dark:text-slate-100 text-sm focus:ring-2 focus:ring-indigo-500 outline-none transition shadow-sm">
+          <select id="edit-out-min" class="bg-[#EEF4FB] dark:bg-[#1E2433] border border-[#DCE8F7] dark:border-slate-700 p-2.5 rounded-xl font-bold text-slate-800 dark:text-slate-100 text-sm focus:ring-2 focus:ring-[#0A84FF] outline-none transition">
             <option value="00">00</option><option value="15">15</option><option value="30">30</option><option value="45">45</option>
           </select>
-          <select id="edit-out-ampm" class="bg-slate-200/80 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 p-2.5 rounded-xl font-bold text-slate-800 dark:text-slate-100 text-sm focus:ring-2 focus:ring-indigo-500 outline-none transition shadow-sm">
+          <select id="edit-out-ampm" class="bg-[#EEF4FB] dark:bg-[#1E2433] border border-[#DCE8F7] dark:border-slate-700 p-2.5 rounded-xl font-bold text-slate-800 dark:text-slate-100 text-sm focus:ring-2 focus:ring-[#0A84FF] outline-none transition">
             <option value="AM">AM</option><option value="PM">PM</option>
           </select>
         </div>
       </div>
       
       <div class="flex gap-2">
-        <button onclick="closeModal()" class="flex-1 bg-gradient-to-r from-slate-200 to-slate-300 dark:from-slate-700 dark:to-slate-800 hover:from-slate-300 hover:to-slate-400 dark:hover:from-slate-600 dark:hover:to-slate-700 text-slate-700 dark:text-slate-200 py-2.5 rounded-xl font-bold text-xs transition-all shadow-sm">
+        <button onclick="closeModal()" class="flex-1 bg-[#EEF4FB] dark:bg-[#1E2433] hover:bg-sky-100 dark:hover:bg-[#2A3346] text-slate-700 dark:text-slate-200 py-2.5 rounded-2xl font-bold text-xs transition-all">
           Cancel
         </button>
-        <button onclick="saveManualEdit()" class="flex-1 bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white py-2.5 rounded-xl font-bold text-xs shadow-md shadow-indigo-500/20 transition-all transform active:scale-[0.98]">
+        <button onclick="saveManualEdit()" class="flex-1 bg-[#0A84FF] hover:bg-[#0070E0] dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 text-white py-2.5 rounded-2xl font-bold text-xs shadow-md transition-all transform active:scale-[0.98]">
           Save Changes
         </button>
       </div>
@@ -442,36 +765,34 @@
   </div>
 
   <!-- GUARANTEED MOBILE JSON TEXT BACKUP & IMPORT MODAL -->
-  <div id="json-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50 modal-container">
-    <div class="bg-gradient-to-br from-slate-100 via-slate-200/80 to-indigo-100/60 dark:from-slate-800 dark:via-slate-800 dark:to-indigo-950/60 p-5 rounded-3xl shadow-2xl w-full max-w-sm border border-indigo-200 dark:border-indigo-900/50 transition-colors">
+  <div id="json-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50 modal-container">
+    <div class="bg-[#F8FBFF] dark:bg-[#242B3A] p-5 rounded-3xl shadow-2xl w-full max-w-sm border border-[#DCE8F7] dark:border-slate-700 transition-colors">
       <div class="flex justify-between items-center mb-3">
-        <h3 id="json-modal-title" class="font-extrabold text-base bg-gradient-to-r from-slate-800 to-indigo-900 dark:from-slate-100 dark:to-indigo-200 bg-clip-text text-transparent">JSON Backup & Restore</h3>
-        <button onclick="closeJsonModal()" class="text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 font-bold p-1">✕</button>
+        <h3 id="json-modal-title" class="font-extrabold text-base text-slate-900 dark:text-slate-100">JSON Backup & Restore</h3>
+        <button onclick="closeJsonModal()" class="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 font-bold p-1">✕</button>
       </div>
-      <p id="json-modal-desc" class="text-xs text-slate-600 dark:text-slate-400 mb-3">
+      <p id="json-modal-desc" class="text-xs text-slate-500 dark:text-slate-400 mb-3">
         Tap 'Download File', 'Copy JSON', or paste backup text below to restore.
       </p>
 
-      <!-- Direct File Import Option Inside Modal -->
       <div id="json-file-upload-container" class="hidden mb-3">
-        <label class="flex items-center justify-center gap-2 w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold py-2.5 px-3 rounded-xl shadow-md text-xs cursor-pointer transition-all">
+        <label class="flex items-center justify-center gap-2 w-full bg-[#0A84FF] hover:bg-[#0070E0] dark:bg-sky-500 dark:text-slate-950 text-white font-bold py-2.5 px-3 rounded-2xl shadow-md text-xs cursor-pointer transition-all">
           <span>📁</span> Select .JSON Backup File
           <input type="file" id="import-file" onchange="importData(event)" class="hidden" accept=".json">
         </label>
       </div>
 
-      <!-- Direct Download Link for strict WebViews/Safari Standalone -->
-      <a id="json-download-link" href="#" download="shift_backup.json" target="_blank" class="hidden mb-3 w-full text-center bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold py-2.5 px-3 rounded-xl shadow-md text-xs transition-all">
+      <a id="json-download-link" href="#" download="shift_backup.json" target="_blank" class="hidden mb-3 w-full text-center bg-[#0A84FF] hover:bg-[#0070E0] dark:bg-sky-500 dark:text-slate-950 text-white font-bold py-2.5 px-3 rounded-2xl shadow-md text-xs transition-all">
         💾 Tap Here to Download .JSON File
       </a>
 
-      <textarea id="json-textarea" rows="7" class="w-full bg-slate-200/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-700 p-3 rounded-xl font-mono text-[11px] text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-indigo-500 outline-none transition shadow-inner resize-none mb-3"></textarea>
+      <textarea id="json-textarea" rows="7" class="w-full bg-[#EEF4FB] dark:bg-[#1E2433] border border-[#DCE8F7] dark:border-slate-700 p-3 rounded-2xl font-mono text-[11px] text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-[#0A84FF] outline-none transition resize-none mb-3"></textarea>
 
       <div class="flex gap-2">
-        <button id="json-copy-btn" onclick="copyJsonToClipboard()" class="flex-1 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold py-2.5 rounded-xl shadow-md text-xs transition-all">
+        <button id="json-copy-btn" onclick="copyJsonToClipboard()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-2xl shadow-md text-xs transition-all">
           📋 Copy JSON
         </button>
-        <button id="json-apply-btn" onclick="restoreJsonFromText()" class="flex-1 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold py-2.5 rounded-xl shadow-md text-xs transition-all">
+        <button id="json-apply-btn" onclick="restoreJsonFromText()" class="flex-1 bg-[#0A84FF] hover:bg-[#0070E0] dark:bg-sky-500 dark:text-slate-950 text-white font-bold py-2.5 rounded-2xl shadow-md text-xs transition-all">
           📥 Restore JSON
         </button>
       </div>
@@ -480,25 +801,82 @@
 
   <script>
     const DAILY_TARGET = 7;
+    const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const SHORT_DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const DEFAULT_WORKDAYS = [0, 1, 2, 3, 4];
+
     let logs = JSON.parse(localStorage.getItem('shift_logs') || '{}');
+    let workDays = JSON.parse(localStorage.getItem('work_days') || JSON.stringify(DEFAULT_WORKDAYS));
+    let contractDaysCount = parseInt(localStorage.getItem('contract_days') || String(workDays.length || 5), 10);
+    if (![3, 4, 5].includes(contractDaysCount)) contractDaysCount = 5;
+
+    let contractHistory = [];
+    (function initContractHistory() {
+      const savedHistory = localStorage.getItem('contract_history');
+      if (savedHistory) {
+        try {
+          const parsed = JSON.parse(savedHistory);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            contractHistory = parsed.sort((a, b) => a.effectiveFrom.localeCompare(b.effectiveFrom));
+            return;
+          }
+        } catch (e) {}
+      }
+      contractHistory = [{
+        effectiveFrom: '2000-01-01',
+        contractDays: contractDaysCount,
+        workDays: [...workDays].sort((a, b) => a - b)
+      }];
+      localStorage.setItem('contract_history', JSON.stringify(contractHistory));
+    })();
+
+    let pendingProfileSave = null;
+    let tempContractDaysCount = contractDaysCount;
+    let tempSelectedWorkDays = [...workDays];
+    let profileContractDaysCount = contractDaysCount;
+    let profileSelectedWorkDays = [...workDays];
     let selectedWeek = 0;
     let selectedCard = 'punched';
     let payPeriodsList = [];
     let selectedPeriodIndex = 0;
+    let currentSwapMode = 'exam';
 
     window.onload = () => {
       checkUserName();
       updateThemeButtonUI();
-      document.getElementById('current-date-display').innerText = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+      document.getElementById('current-date-display').innerText = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
       populatePayPeriods();
       renderTodayStatus();
       renderPeriodData(true);
+      syncProfileTabState();
       setInterval(runLiveTimer, 1000);
     };
 
+    function getScheduleForDate(dateKey) {
+      if (!contractHistory || contractHistory.length === 0) {
+        return { contractDays: contractDaysCount, workDays: workDays };
+      }
+      let activeEntry = contractHistory[0];
+      for (let i = 0; i < contractHistory.length; i++) {
+        if (contractHistory[i].effectiveFrom <= dateKey) {
+          activeEntry = contractHistory[i];
+        } else {
+          break;
+        }
+      }
+      return activeEntry;
+    }
+
+    function isContractWorkdayForDate(dateKey, dayOfWeek = null) {
+      const dow = dayOfWeek !== null ? dayOfWeek : getDayOfWeekFromKey(dateKey);
+      const sched = getScheduleForDate(dateKey);
+      return sched.workDays.includes(dow);
+    }
+
     function checkUserName() {
       const storedName = localStorage.getItem('user_name');
-      if (!storedName) {
+      const storedWorkDays = localStorage.getItem('work_days');
+      if (!storedName || !storedWorkDays) {
         openNameModal();
       } else {
         updateWelcomeDisplay(storedName);
@@ -507,26 +885,308 @@
 
     function openNameModal() {
       const currentName = localStorage.getItem('user_name') || '';
+      const currentId = localStorage.getItem('user_id') || '';
       document.getElementById('user-name-input').value = currentName;
+      document.getElementById('user-id-input').value = currentId;
+      tempContractDaysCount = contractDaysCount;
+      tempSelectedWorkDays = [...workDays];
+      document.getElementById('workdays-error-msg').classList.add('hidden');
+      renderContractTypeButtons();
+      renderWorkdaysSelector();
       document.getElementById('name-modal').classList.remove('hidden');
     }
 
-    function saveUserName() {
-      const inputVal = document.getElementById('user-name-input').value.trim();
+    function selectContractDays(count) {
+      tempContractDaysCount = count;
+      document.getElementById('workdays-error-msg').classList.add('hidden');
+      while (tempSelectedWorkDays.length > tempContractDaysCount) {
+        tempSelectedWorkDays.pop();
+      }
+      renderContractTypeButtons();
+      renderWorkdaysSelector();
+    }
+
+    function renderContractTypeButtons() {
+      [3, 4, 5].forEach(count => {
+        const btn = document.getElementById(`contract-btn-${count}`);
+        if (!btn) return;
+        if (tempContractDaysCount === count) {
+          btn.className = "py-2 rounded-xl font-extrabold text-xs bg-[#0A84FF] text-white dark:bg-sky-500 dark:text-slate-950 shadow-sm transition-all transform scale-[1.02]";
+        } else {
+          btn.className = "py-2 rounded-xl font-bold text-xs bg-[#EEF4FB] dark:bg-[#1E2433] text-slate-600 dark:text-slate-300 border border-[#DCE8F7] dark:border-slate-700 hover:bg-sky-100/70 dark:hover:bg-[#2A3346] transition-all";
+        }
+      });
+    }
+
+    function renderWorkdaysSelector() {
+      const grid = document.getElementById('workdays-selector-grid');
+      const badge = document.getElementById('workdays-count-badge');
+      const label = document.getElementById('workdays-selector-label');
+      grid.innerHTML = '';
+
+      label.innerText = `Select ${tempContractDaysCount} Workdays`;
+      badge.innerText = `${tempSelectedWorkDays.length} / ${tempContractDaysCount} selected`;
+      badge.className = tempSelectedWorkDays.length === tempContractDaysCount
+        ? "text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400"
+        : "text-[11px] font-extrabold text-amber-600 dark:text-amber-400";
+
+      SHORT_DAY_NAMES.forEach((shortName, dayIdx) => {
+        const isSelected = tempSelectedWorkDays.includes(dayIdx);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.innerText = shortName;
+        btn.className = isSelected
+          ? "py-2.5 rounded-xl font-extrabold text-xs bg-[#0A84FF] text-white dark:bg-sky-500 dark:text-slate-950 shadow-sm transition-all transform scale-[1.03]"
+          : "py-2.5 rounded-xl font-bold text-xs bg-[#EEF4FB] dark:bg-[#1E2433] text-slate-600 dark:text-slate-300 border border-[#DCE8F7] dark:border-slate-700 hover:bg-sky-100/70 dark:hover:bg-[#2A3346] transition-all";
+        
+        btn.onclick = () => toggleTempWorkday(dayIdx);
+        grid.appendChild(btn);
+      });
+    }
+
+    function toggleTempWorkday(dayIdx) {
+      document.getElementById('workdays-error-msg').classList.add('hidden');
+      if (tempSelectedWorkDays.includes(dayIdx)) {
+        tempSelectedWorkDays = tempSelectedWorkDays.filter(d => d !== dayIdx);
+      } else {
+        if (tempSelectedWorkDays.length >= tempContractDaysCount) {
+          tempSelectedWorkDays.shift();
+        }
+        tempSelectedWorkDays.push(dayIdx);
+      }
+      renderWorkdaysSelector();
+    }
+
+    // PROFILE TAB CONTROLS
+    function syncProfileTabState() {
+      const currentName = localStorage.getItem('user_name') || '';
+      const currentId = localStorage.getItem('user_id') || '';
+      document.getElementById('profile-name-input').value = currentName;
+      document.getElementById('profile-id-input').value = currentId;
+
+      profileContractDaysCount = contractDaysCount;
+      profileSelectedWorkDays = [...workDays];
+      document.getElementById('profile-workdays-error').classList.add('hidden');
+
+      updateProfileIdentityCard(currentName || 'Guest', currentId, contractDaysCount);
+      renderProfileContractButtons();
+      renderProfileWorkdaysSelector();
+    }
+
+    function updateProfileIdentityCard(name, userId, daysCount) {
+      document.getElementById('profile-card-name').innerText = name || 'Guest';
+      const initials = (name || 'YM')
+        .split(' ')
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(p => p[0].toUpperCase())
+        .join('') || 'YM';
+      document.getElementById('profile-avatar-initials').innerText = initials;
+      document.getElementById('profile-card-id-badge').innerText = userId ? `ID: ${userId}` : 'ID: Not Set';
+      document.getElementById('profile-card-contract-badge').innerText = `${daysCount} Days / Week`;
+    }
+
+    function selectProfileContractDays(count) {
+      profileContractDaysCount = count;
+      document.getElementById('profile-workdays-error').classList.add('hidden');
+      while (profileSelectedWorkDays.length > profileContractDaysCount) {
+        profileSelectedWorkDays.pop();
+      }
+      renderProfileContractButtons();
+      renderProfileWorkdaysSelector();
+    }
+
+    function renderProfileContractButtons() {
+      [3, 4, 5].forEach(count => {
+        const btn = document.getElementById(`profile-contract-btn-${count}`);
+        if (!btn) return;
+        if (profileContractDaysCount === count) {
+          btn.className = "py-2.5 rounded-xl font-extrabold text-xs bg-[#0A84FF] text-white dark:bg-sky-500 dark:text-slate-950 shadow-sm transition-all transform scale-[1.02]";
+        } else {
+          btn.className = "py-2.5 rounded-xl font-bold text-xs bg-[#EEF4FB] dark:bg-[#1E2433] text-slate-600 dark:text-slate-300 border border-[#DCE8F7] dark:border-slate-700 hover:bg-sky-100/70 dark:hover:bg-[#2A3346] transition-all";
+        }
+      });
+    }
+
+    function renderProfileWorkdaysSelector() {
+      const grid = document.getElementById('profile-workdays-grid');
+      const badge = document.getElementById('profile-workdays-badge');
+      const label = document.getElementById('profile-workdays-label');
+      grid.innerHTML = '';
+
+      label.innerText = `Select ${profileContractDaysCount} Workdays`;
+      badge.innerText = `${profileSelectedWorkDays.length} / ${profileContractDaysCount} selected`;
+      badge.className = profileSelectedWorkDays.length === profileContractDaysCount
+        ? "text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400"
+        : "text-[11px] font-extrabold text-amber-600 dark:text-amber-400";
+
+      SHORT_DAY_NAMES.forEach((shortName, dayIdx) => {
+        const isSelected = profileSelectedWorkDays.includes(dayIdx);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.innerText = shortName;
+        btn.className = isSelected
+          ? "py-2.5 rounded-xl font-extrabold text-xs bg-[#0A84FF] text-white dark:bg-sky-500 dark:text-slate-950 shadow-sm transition-all transform scale-[1.03]"
+          : "py-2.5 rounded-xl font-bold text-xs bg-[#EEF4FB] dark:bg-[#1E2433] text-slate-600 dark:text-slate-300 border border-[#DCE8F7] dark:border-slate-700 hover:bg-sky-100/70 dark:hover:bg-[#2A3346] transition-all";
+        
+        btn.onclick = () => toggleProfileWorkday(dayIdx);
+        grid.appendChild(btn);
+      });
+    }
+
+    function toggleProfileWorkday(dayIdx) {
+      document.getElementById('profile-workdays-error').classList.add('hidden');
+      if (profileSelectedWorkDays.includes(dayIdx)) {
+        profileSelectedWorkDays = profileSelectedWorkDays.filter(d => d !== dayIdx);
+      } else {
+        if (profileSelectedWorkDays.length >= profileContractDaysCount) {
+          profileSelectedWorkDays.shift();
+        }
+        profileSelectedWorkDays.push(dayIdx);
+      }
+      renderProfileWorkdaysSelector();
+    }
+
+    function saveProfileTab() {
+      if (profileSelectedWorkDays.length !== profileContractDaysCount) {
+        const errEl = document.getElementById('profile-workdays-error');
+        errEl.innerText = `Please select exactly ${profileContractDaysCount} workdays.`;
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const inputVal = document.getElementById('profile-name-input').value.trim();
+      const idVal = document.getElementById('profile-id-input').value.trim();
       const userName = inputVal ? inputVal : 'Friend';
+      const sortedNewWorkDays = [...profileSelectedWorkDays].sort((a, b) => a - b);
+      const sortedOldWorkDays = [...workDays].sort((a, b) => a - b);
+
+      const isScheduleChanged = (profileContractDaysCount !== contractDaysCount) || !arraysEqual(sortedNewWorkDays, sortedOldWorkDays);
+
+      if (isScheduleChanged) {
+        pendingProfileSave = {
+          userName,
+          userId: idVal,
+          newContractDays: profileContractDaysCount,
+          newWorkDays: sortedNewWorkDays,
+          fromProfileTab: true
+        };
+        document.getElementById('contract-scope-modal').classList.remove('hidden');
+        return;
+      }
+
+      applyContractSave(userName, idVal, profileContractDaysCount, sortedNewWorkDays, 'none', true);
+    }
+
+    function arraysEqual(a, b) {
+      if (a.length !== b.length) return false;
+      for (let i = 0; i < a.length; i++) {
+        if (a[i] !== b[i]) return false;
+      }
+      return true;
+    }
+
+    function saveUserName() {
+      if (tempSelectedWorkDays.length !== tempContractDaysCount) {
+        const errEl = document.getElementById('workdays-error-msg');
+        errEl.innerText = `Please select exactly ${tempContractDaysCount} workdays.`;
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const inputVal = document.getElementById('user-name-input').value.trim();
+      const idVal = document.getElementById('user-id-input').value.trim();
+      const userName = inputVal ? inputVal : 'Friend';
+      const sortedNewWorkDays = [...tempSelectedWorkDays].sort((a, b) => a - b);
+      const sortedOldWorkDays = [...workDays].sort((a, b) => a - b);
+
+      const isFirstSetup = !localStorage.getItem('user_name') || !localStorage.getItem('work_days');
+      const isScheduleChanged = (tempContractDaysCount !== contractDaysCount) || !arraysEqual(sortedNewWorkDays, sortedOldWorkDays);
+
+      if (!isFirstSetup && isScheduleChanged) {
+        pendingProfileSave = {
+          userName,
+          userId: idVal,
+          newContractDays: tempContractDaysCount,
+          newWorkDays: sortedNewWorkDays,
+          fromProfileTab: false
+        };
+        document.getElementById('contract-scope-modal').classList.remove('hidden');
+        return;
+      }
+
+      applyContractSave(userName, idVal, tempContractDaysCount, sortedNewWorkDays, isFirstSetup ? 'all' : 'none', false);
+    }
+
+    function confirmContractScope(scope) {
+      if (!pendingProfileSave) return;
+      const { userName, userId, newContractDays, newWorkDays, fromProfileTab } = pendingProfileSave;
+      pendingProfileSave = null;
+      document.getElementById('contract-scope-modal').classList.add('hidden');
+      applyContractSave(userName, userId, newContractDays, newWorkDays, scope, fromProfileTab);
+    }
+
+    function cancelContractScope() {
+      pendingProfileSave = null;
+      document.getElementById('contract-scope-modal').classList.add('hidden');
+    }
+
+    function applyContractSave(userName, userId, newContractDays, newWorkDays, scope, fromProfileTab = false) {
+      const todayKey = getTodayKey();
+
+      contractDaysCount = newContractDays;
+      workDays = [...newWorkDays];
+
+      if (scope === 'all') {
+        contractHistory = [{
+          effectiveFrom: '2000-01-01',
+          contractDays: newContractDays,
+          workDays: [...newWorkDays]
+        }];
+      } else if (scope === 'future') {
+        contractHistory = contractHistory.filter(entry => entry.effectiveFrom < todayKey);
+        if (contractHistory.length === 0) {
+          contractHistory.push({
+            effectiveFrom: '2000-01-01',
+            contractDays: parseInt(localStorage.getItem('contract_days') || '5', 10),
+            workDays: JSON.parse(localStorage.getItem('work_days') || JSON.stringify(DEFAULT_WORKDAYS))
+          });
+        }
+        contractHistory.push({
+          effectiveFrom: todayKey,
+          contractDays: newContractDays,
+          workDays: [...newWorkDays]
+        });
+        contractHistory.sort((a, b) => a.effectiveFrom.localeCompare(b.effectiveFrom));
+      }
+
       localStorage.setItem('user_name', userName);
+      localStorage.setItem('user_id', userId || '');
+      localStorage.setItem('contract_days', String(contractDaysCount));
+      localStorage.setItem('work_days', JSON.stringify(workDays));
+      localStorage.setItem('contract_history', JSON.stringify(contractHistory));
+
       updateWelcomeDisplay(userName);
+      syncProfileTabState();
       document.getElementById('name-modal').classList.add('hidden');
+      renderTodayStatus();
+      renderPeriodData(true);
+
+      if (fromProfileTab) {
+        alert("Profile & Schedule updated successfully!");
+      }
     }
 
     function updateWelcomeDisplay(name) {
-      document.getElementById('welcome-message').innerText = `Welcome, ${name} 👋`;
+      document.getElementById('welcome-message').innerText = `Welcome back, ${name} 👋 (${contractDaysCount}d)`;
     }
 
     function toggleTheme() {
       const isDark = document.documentElement.classList.toggle('dark');
       localStorage.setItem('theme', isDark ? 'dark' : 'light');
       updateThemeButtonUI();
+      renderPayPeriodSliderCards();
+      renderPeriodData(false);
     }
 
     function updateThemeButtonUI() {
@@ -560,22 +1220,37 @@
     }
 
     function switchView(view) {
-      const homeView = document.getElementById('view-home');
-      const weeksView = document.getElementById('view-weeks');
-      const homeBtn = document.getElementById('nav-btn-home');
-      const weeksBtn = document.getElementById('nav-btn-weeks');
+      const views = ['profile', 'weeks', 'home', 'data'];
+      const headerProfileBtn = document.getElementById('header-profile-btn');
 
-      if (view === 'home') {
-        homeView.classList.remove('hidden');
-        weeksView.classList.add('hidden');
-        homeBtn.className = "py-2 text-xs font-bold rounded-xl transition-all text-white bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 shadow-md shadow-indigo-500/20";
-        weeksBtn.className = "py-2 text-xs font-bold rounded-xl transition-all text-slate-700 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-300/50 dark:hover:bg-slate-700/40";
-      } else {
-        homeView.classList.add('hidden');
-        weeksView.classList.remove('hidden');
-        weeksBtn.className = "py-2 text-xs font-bold rounded-xl transition-all text-white bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 shadow-md shadow-indigo-500/20";
-        homeBtn.className = "py-2 text-xs font-bold rounded-xl transition-all text-slate-700 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-300/50 dark:hover:bg-slate-700/40";
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        const btn = document.getElementById(`nav-btn-${v}`);
+        const lbl = document.getElementById(`nav-label-${v}`);
+
+        if (v === view) {
+          el.classList.remove('hidden');
+          btn.className = "flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-extrabold transition-all bg-[#0A84FF] text-white dark:bg-sky-500 dark:text-slate-950 shadow-sm";
+          if (lbl) lbl.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+          btn.className = "flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200";
+          if (lbl) lbl.classList.add('hidden');
+        }
+      });
+
+      if (headerProfileBtn) {
+        if (view === 'profile') {
+          headerProfileBtn.className = "w-9 h-9 flex items-center justify-center rounded-full bg-white text-[#0A84FF] dark:bg-sky-500 dark:text-slate-950 backdrop-blur-md transition-all text-sm shadow-sm border border-white dark:border-sky-400";
+        } else {
+          headerProfileBtn.className = "w-9 h-9 flex items-center justify-center rounded-full bg-white/30 hover:bg-white/40 dark:bg-[#2A3346]/85 dark:hover:bg-[#333E54] backdrop-blur-md transition-all text-sm shadow-sm border border-white/50 dark:border-slate-600/50 text-white";
+        }
+      }
+
+      if (view === 'weeks') {
         renderPeriodData(true);
+      } else if (view === 'profile') {
+        syncProfileTabState();
       }
     }
 
@@ -659,6 +1334,46 @@
       return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
     }
 
+    function formatDateKey(dateObj) {
+      return `${dateObj.getFullYear()}-${String(dateObj.getMonth()+1).padStart(2,'0')}-${String(dateObj.getDate()).padStart(2,'0')}`;
+    }
+
+    function parseDateKey(dateKey) {
+      const [y, m, d] = dateKey.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function getDayOfWeekFromKey(dateKey) {
+      return parseDateKey(dateKey).getDay();
+    }
+
+    function getContractWorkdaysInSameWeek(offDateKey) {
+      const targetDate = parseDateKey(offDateKey);
+      const targetDow = targetDate.getDay();
+
+      const daysSinceSaturday = (targetDow + 1) % 7;
+      const weekStart = new Date(targetDate);
+      weekStart.setDate(targetDate.getDate() - daysSinceSaturday);
+
+      const list = [];
+      for (let offset = 0; offset < 7; offset++) {
+        const d = new Date(weekStart);
+        d.setDate(weekStart.getDate() + offset);
+        const dow = d.getDay();
+        const key = formatDateKey(d);
+        if (isContractWorkdayForDate(key, dow)) {
+          const dd = String(d.getDate()).padStart(2, '0');
+          const mm = String(d.getMonth() + 1).padStart(2, '0');
+          list.push({
+            dateKey: key,
+            dayName: DAY_NAMES[dow],
+            label: `${DAY_NAMES[dow]} (${dd}/${mm})`
+          });
+        }
+      }
+      return list;
+    }
+
     function getTimeNow() {
       const d = new Date();
       return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
@@ -698,14 +1413,57 @@
 
     function openTodayEditModal() {
       const today = getTodayKey();
-      const entry = logs[today] || { in: '', out: '', isHoliday: false };
-      openEditModal(today, entry.in, entry.out, entry.isHoliday);
+      const entry = logs[today] || { in: '', out: '', isHoliday: false, isExamDay: false, swapTargetDate: '' };
+      openEditModal(today, entry.in, entry.out, entry.isHoliday, !!entry.isExamDay, entry.swapTargetDate || '');
     }
 
-    function toggleHolidayInput() {
+    function setSwapMode(mode) {
+      currentSwapMode = mode;
+      const examBtn = document.getElementById('swap-mode-exam-btn');
+      const manualBtn = document.getElementById('swap-mode-manual-btn');
+      const examHint = document.getElementById('swap-exam-hint');
+      const targetContainer = document.getElementById('swap-target-container');
+
+      const activeClass = "py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all bg-[#0A84FF] text-white dark:bg-sky-500 dark:text-slate-950 shadow-sm";
+      const inactiveClass = "py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all text-sky-900 dark:text-slate-300 hover:bg-sky-500/10";
+
+      if (mode === 'exam') {
+        examBtn.className = activeClass;
+        manualBtn.className = inactiveClass;
+        examHint.classList.remove('hidden');
+        targetContainer.classList.add('hidden');
+      } else {
+        manualBtn.className = activeClass;
+        examBtn.className = inactiveClass;
+        examHint.classList.add('hidden');
+        targetContainer.classList.remove('hidden');
+      }
+    }
+
+    function toggleSwapDayInput() {
+      const isSwap = document.getElementById('edit-swap-day').checked;
+      const optionsContainer = document.getElementById('swap-options-container');
+      if (isSwap) {
+        optionsContainer.classList.remove('hidden');
+        setSwapMode(currentSwapMode);
+        document.getElementById('edit-holiday').checked = false;
+        toggleHolidayInput(false);
+      } else {
+        optionsContainer.classList.add('hidden');
+      }
+    }
+
+    function toggleHolidayInput(clearSwap = true) {
       const isHoliday = document.getElementById('edit-holiday').checked;
+      if (isHoliday && clearSwap) {
+        const swapCheckbox = document.getElementById('edit-swap-day');
+        if (swapCheckbox) {
+          swapCheckbox.checked = false;
+          document.getElementById('swap-options-container').classList.add('hidden');
+        }
+      }
+
       const inSelects = ['edit-in-hour', 'edit-in-min', 'edit-in-ampm'];
-      
       inSelects.forEach(id => {
         const el = document.getElementById(id);
         if (el) {
@@ -741,7 +1499,9 @@
 
     function renderTodayStatus() {
       const today = getTodayKey();
-      const entry = logs[today] || { in: '', out: '', isHoliday: false };
+      const todayDow = getDayOfWeekFromKey(today);
+      const isOffDay = !isContractWorkdayForDate(today, todayDow);
+      const entry = logs[today] || { in: '', out: '', isHoliday: false, isExamDay: false, swapTargetDate: '' };
       
       const punchInBtn = document.getElementById('punch-in-btn');
       const punchOutBtn = document.getElementById('punch-out-btn');
@@ -751,8 +1511,18 @@
       const restrictionText = document.getElementById('punch-out-restriction-text');
       const statusEl = document.getElementById('punch-status');
       const timerContainer = document.getElementById('live-timer-container');
+      const idleHeroDisplay = document.getElementById('idle-hero-display');
+      const heroClockPlaceholder = document.getElementById('hero-clock-placeholder');
 
-      if (entry.isHoliday) {
+      let swapBadge = '';
+      if (isOffDay && entry.isExamDay) {
+        swapBadge = ' · Exam Swap 📝';
+      } else if (isOffDay && entry.swapTargetDate) {
+        const targetDayName = DAY_NAMES[getDayOfWeekFromKey(entry.swapTargetDate)];
+        swapBadge = ` · Swap (${targetDayName}) 🔄`;
+      }
+
+      if (!isOffDay && entry.isHoliday) {
         punchInBtn.classList.add('hidden');
         punchOutBtn.classList.add('hidden');
         resetTodayBtn.classList.remove('hidden');
@@ -762,8 +1532,10 @@
         restrictionText.classList.add('hidden');
         
         timerContainer.classList.add('hidden');
+        idleHeroDisplay.classList.remove('hidden');
+        heroClockPlaceholder.innerText = "07:00:00";
         statusEl.innerText = "Holiday 🎉";
-        statusEl.className = "text-lg font-bold text-purple-700 dark:text-purple-400";
+        statusEl.className = "text-xs font-extrabold px-3 py-1 rounded-full bg-purple-100/90 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300";
       } else if (!entry.in) {
         punchInBtn.classList.remove('hidden');
         punchOutBtn.classList.add('hidden');
@@ -771,35 +1543,41 @@
         infoContainer.classList.add('hidden');
         restrictionText.classList.add('hidden');
         timerContainer.classList.add('hidden');
-        statusEl.innerText = "Not Punched In";
-        statusEl.className = "text-lg font-bold text-slate-700 dark:text-slate-200";
+        idleHeroDisplay.classList.remove('hidden');
+        heroClockPlaceholder.innerText = "00:00:00";
+        statusEl.innerText = (isOffDay && (entry.isExamDay || entry.swapTargetDate)) ? `Swap Day 🔄` : "Not Punched In";
+        statusEl.className = "text-xs font-extrabold px-3 py-1 rounded-full bg-[#F8FBFF]/80 dark:bg-[#2D3648]/85 text-slate-700 dark:text-slate-200 border border-[#DCE8F7] dark:border-slate-600/50";
       } else if (entry.in && !entry.out) {
         punchInBtn.classList.add('hidden');
         punchOutBtn.classList.remove('hidden');
         resetTodayBtn.classList.add('hidden');
         
         infoContainer.classList.remove('hidden');
-        infoText.innerText = `You punched in at ${format12Hour(entry.in)}`;
+        infoText.innerText = `In: ${format12Hour(entry.in)}${swapBadge}`;
         
         const minOutTime = format12Hour(addHoursToTime(entry.in, 4));
-        restrictionText.innerText = `You can't punch out before ${minOutTime}`;
+        restrictionText.innerText = `Min punch out: ${minOutTime}`;
         restrictionText.classList.remove('hidden');
 
+        idleHeroDisplay.classList.add('hidden');
         timerContainer.classList.remove('hidden');
-        statusEl.innerText = "Punched In 🟢";
-        statusEl.className = "text-lg font-bold text-emerald-600 dark:text-emerald-400";
+        statusEl.innerText = `Punched In 🟢${swapBadge}`;
+        statusEl.className = "text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100/90 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300";
       } else if (entry.in && entry.out) {
         punchInBtn.classList.add('hidden');
         punchOutBtn.classList.add('hidden');
         resetTodayBtn.classList.remove('hidden');
         
         infoContainer.classList.remove('hidden');
-        infoText.innerText = `Punched in at ${format12Hour(entry.in)} | Punched out at ${format12Hour(entry.out)}`;
+        infoText.innerText = `${format12Hour(entry.in)} → ${format12Hour(entry.out)}${swapBadge}`;
         restrictionText.classList.add('hidden');
         
         timerContainer.classList.add('hidden');
-        statusEl.innerText = "Shift Completed ✅";
-        statusEl.className = "text-lg font-bold text-indigo-700 dark:text-indigo-400";
+        idleHeroDisplay.classList.remove('hidden');
+        const completedDecimal = calculateHours(entry.in, entry.out);
+        heroClockPlaceholder.innerText = `${formatHoursToHHMM(completedDecimal)}:00`;
+        statusEl.innerText = `Completed ✅${swapBadge}`;
+        statusEl.className = "text-xs font-extrabold px-3 py-1 rounded-full bg-sky-100/90 dark:bg-sky-950/70 text-[#0A84FF] dark:text-sky-300";
       }
     }
 
@@ -827,9 +1605,9 @@
         timerEl.innerText = `${prefix}${String(hrs).padStart(2,'0')}:${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
 
         if (isNegative) {
-          timerEl.className = "text-2xl font-black bg-gradient-to-r from-amber-600 to-orange-500 bg-clip-text text-transparent tracking-wider";
+          timerEl.className = "text-4xl sm:text-[42px] font-black text-amber-600 dark:text-amber-400 tracking-tight tabular-nums";
         } else {
-          timerEl.className = "text-2xl font-black bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent tracking-wider";
+          timerEl.className = "text-4xl sm:text-[42px] font-black text-slate-800 dark:text-slate-100 tracking-tight tabular-nums";
         }
       }
     }
@@ -857,7 +1635,6 @@
       const checkNow = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       let defaultIdx = 0;
 
-      // Start at least 4 months back, or earlier if logs exist
       let minStart = new Date(now.getFullYear(), now.getMonth() - 4, 16);
       const validDates = Object.keys(logs)
         .map(k => {
@@ -876,7 +1653,6 @@
         }
       }
 
-      // Extend months through October 2027 (covers all of October 2027)
       let maxStart = new Date(2027, 9, 16);
       const currentPeriodStart = checkNow.getDate() >= 16
         ? new Date(checkNow.getFullYear(), checkNow.getMonth(), 16)
@@ -920,9 +1696,9 @@
         card.id = `period-chip-${idx}`;
         
         if (isSelected) {
-          card.className = "snap-center shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs text-white bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 shadow-md shadow-indigo-500/30 ring-2 ring-indigo-400/50 transition-all duration-200 cursor-pointer transform scale-[1.02]";
+          card.className = "snap-center shrink-0 px-4 py-2 rounded-full font-bold text-xs text-white bg-[#0A84FF] dark:bg-sky-500 dark:text-slate-950 shadow-sm transition-all duration-200 cursor-pointer";
         } else {
-          card.className = "snap-center shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs text-slate-700 dark:text-slate-300 bg-slate-200/90 dark:bg-slate-700/70 hover:bg-slate-300 dark:hover:bg-slate-700 border border-slate-300/80 dark:border-slate-600/60 transition-all duration-200 cursor-pointer opacity-90 hover:opacity-100";
+          card.className = "snap-center shrink-0 px-4 py-2 rounded-full font-bold text-xs text-slate-600 dark:text-slate-300 bg-[#EEF4FB] dark:bg-[#1E2433] hover:bg-sky-100/70 dark:hover:bg-[#2C3548] border border-[#DCE8F7] dark:border-slate-700/60 transition-all duration-200 cursor-pointer";
         }
 
         card.innerText = period.label;
@@ -970,6 +1746,7 @@
       cards.forEach(key => {
         const cardEl = document.getElementById(`card-${key}`);
         const titleEl = document.getElementById(`card-${key}-title`);
+        const subEl = document.getElementById(`card-${key}-sub`);
         const valEl = key === 'spent' ? document.getElementById('period-spent')
                     : key === 'needed' ? document.getElementById('period-needed')
                     : key === 'total' ? document.getElementById('period-balance')
@@ -977,56 +1754,130 @@
 
         const isActive = (selectedCard === key);
 
-        if (key === 'spent') {
-          if (isActive) {
-            cardEl.className = "p-3.5 rounded-2xl text-center cursor-pointer transition-all duration-200 bg-gradient-to-br from-indigo-600 via-indigo-500 to-purple-600 text-white border-2 border-indigo-300 dark:border-indigo-400 shadow-lg shadow-indigo-500/30 scale-[1.02] ring-2 ring-indigo-400/40 z-10 select-none";
-            titleEl.className = "text-xs font-bold uppercase tracking-wider text-indigo-100";
-            valEl.className = "text-xl font-black mt-1 text-white";
+        if (isActive) {
+          cardEl.className = "p-4 rounded-3xl cursor-pointer transition-all duration-200 bg-gradient-to-br from-[#1D8CF8] to-[#5CB8FF] dark:from-[#2C3A52] dark:to-[#242F44] text-white border border-sky-300/70 dark:border-sky-500/45 shadow-[0_10px_25px_-6px_rgba(10,132,255,0.3)] dark:shadow-[0_10px_25px_-6px_rgba(10,15,28,0.55)] scale-[1.02] select-none";
+          titleEl.className = "text-[11px] font-bold uppercase tracking-wider text-white/95 dark:text-sky-300";
+          subEl.className = "text-[10px] font-semibold mt-1 text-white/85 dark:text-slate-300";
+          
+          if (key === 'total') {
+            valEl.className = `text-2xl font-black tracking-tight tabular-nums ${periodBalance >= 0 ? 'text-white dark:text-emerald-400' : 'text-rose-100 dark:text-rose-400'}`;
+          } else if (key === 'punched') {
+            valEl.className = `text-2xl font-black tracking-tight tabular-nums ${punchedBalance >= 0 ? 'text-white dark:text-emerald-400' : 'text-rose-100 dark:text-rose-400'}`;
           } else {
-            cardEl.className = "p-3.5 rounded-2xl text-center cursor-pointer transition-all duration-200 bg-gradient-to-b from-indigo-100/80 via-slate-100 to-indigo-100/40 dark:from-indigo-950/40 dark:via-slate-800 dark:to-slate-800/80 border border-indigo-200 dark:border-indigo-900/40 opacity-80 hover:opacity-100 scale-100 select-none";
-            titleEl.className = "text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400";
-            valEl.className = "text-xl font-black mt-1 text-indigo-800 dark:text-indigo-400";
+            valEl.className = "text-2xl font-black tracking-tight tabular-nums text-white dark:text-sky-100";
           }
-        } else if (key === 'needed') {
-          if (isActive) {
-            cardEl.className = "p-3.5 rounded-2xl text-center cursor-pointer transition-all duration-200 bg-gradient-to-br from-slate-700 via-slate-800 to-indigo-900 text-white border-2 border-slate-400 dark:border-slate-300 shadow-lg shadow-slate-500/30 scale-[1.02] ring-2 ring-slate-400/40 z-10 select-none";
-            titleEl.className = "text-xs font-bold uppercase tracking-wider text-slate-300";
-            valEl.className = "text-xl font-black mt-1 text-white";
-          } else {
-            cardEl.className = "p-3.5 rounded-2xl text-center cursor-pointer transition-all duration-200 bg-gradient-to-b from-slate-200/80 via-slate-100 to-slate-200/40 dark:from-slate-700/30 dark:via-slate-800 dark:to-slate-800/80 border border-slate-300/80 dark:border-slate-700/60 opacity-80 hover:opacity-100 scale-100 select-none";
-            titleEl.className = "text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400";
-            valEl.className = "text-xl font-black mt-1 text-slate-800 dark:text-slate-200";
-          }
-        } else if (key === 'total') {
-          const isPos = periodBalance >= 0;
-          if (isActive) {
-            const activeGradient = isPos 
-              ? "bg-gradient-to-br from-emerald-500 via-teal-600 to-indigo-600 border-2 border-emerald-300 dark:border-emerald-400 shadow-lg shadow-teal-500/30 ring-2 ring-emerald-400/40"
-              : "bg-gradient-to-br from-rose-500 via-pink-600 to-purple-600 border-2 border-rose-300 dark:border-rose-400 shadow-lg shadow-rose-500/30 ring-2 ring-rose-400/40";
-            cardEl.className = `p-3.5 rounded-2xl text-center cursor-pointer transition-all duration-200 ${activeGradient} text-white scale-[1.02] z-10 select-none`;
-            titleEl.className = "text-xs font-bold uppercase tracking-wider text-white/90";
-            valEl.className = "text-xl font-black mt-1 text-white";
-          } else {
-            cardEl.className = "p-3.5 rounded-2xl text-center cursor-pointer transition-all duration-200 bg-gradient-to-b from-sky-100/80 via-slate-100 to-sky-100/40 dark:from-sky-950/30 dark:via-slate-800 dark:to-slate-800/80 border border-sky-200 dark:border-sky-900/40 opacity-80 hover:opacity-100 scale-100 select-none";
-            titleEl.className = "text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400";
-            valEl.className = `text-xl font-black mt-1 ${isPos ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`;
-          }
-        } else if (key === 'punched') {
-          const isPos = punchedBalance >= 0;
-          if (isActive) {
-            const activeGradient = isPos 
-              ? "bg-gradient-to-br from-purple-600 via-indigo-600 to-teal-600 border-2 border-purple-300 dark:border-purple-400 shadow-lg shadow-purple-500/30 ring-2 ring-purple-400/40"
-              : "bg-gradient-to-br from-rose-600 via-purple-600 to-indigo-600 border-2 border-rose-300 dark:border-rose-400 shadow-lg shadow-rose-500/30 ring-2 ring-rose-400/40";
-            cardEl.className = `p-3.5 rounded-2xl text-center cursor-pointer transition-all duration-200 ${activeGradient} text-white scale-[1.02] z-10 select-none`;
-            titleEl.className = "text-xs font-bold uppercase tracking-wider text-white/90";
-            valEl.className = "text-xl font-black mt-1 text-white";
-          } else {
-            cardEl.className = "p-3.5 rounded-2xl text-center cursor-pointer transition-all duration-200 bg-gradient-to-b from-purple-100/80 via-slate-100 to-indigo-100/40 dark:from-purple-950/30 dark:via-slate-800 dark:to-slate-800/80 border border-purple-200 dark:border-purple-900/40 opacity-80 hover:opacity-100 scale-100 select-none";
-            titleEl.className = "text-xs font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400";
-            valEl.className = `text-xl font-black mt-1 ${isPos ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`;
+        } else {
+          cardEl.className = "p-4 rounded-3xl cursor-pointer transition-all duration-200 bg-[#F8FBFF] dark:bg-[#242B3A] hover:bg-sky-50/80 dark:hover:bg-[#2B3345] border border-[#DCE8F7] dark:border-slate-700/60 shadow-[0_4px_16px_-4px_rgba(15,23,42,0.04)] dark:shadow-none select-none";
+          titleEl.className = "text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400";
+          subEl.className = "text-[10px] font-semibold mt-1 text-slate-400 dark:text-slate-500";
+
+          if (key === 'spent') {
+            valEl.className = "text-2xl font-black tracking-tight tabular-nums text-[#0A84FF] dark:text-sky-400";
+          } else if (key === 'needed') {
+            valEl.className = "text-2xl font-black tracking-tight tabular-nums text-slate-700 dark:text-slate-200";
+          } else if (key === 'total') {
+            valEl.className = `text-2xl font-black tracking-tight tabular-nums ${periodBalance >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`;
+          } else if (key === 'punched') {
+            valEl.className = `text-2xl font-black tracking-tight tabular-nums ${punchedBalance >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`;
           }
         }
       });
+    }
+
+    function computePeriodWeeks(startDate, endDate) {
+      const manualSwappedTargetMap = {};
+      Object.keys(logs).forEach(dateKey => {
+        const entry = logs[dateKey];
+        const dow = getDayOfWeekFromKey(dateKey);
+        if (entry && !entry.isHoliday && !entry.isExamDay && entry.swapTargetDate && !isContractWorkdayForDate(dateKey, dow)) {
+          manualSwappedTargetMap[entry.swapTargetDate] = dateKey;
+        }
+      });
+
+      let weeks = [];
+      let currentWeek = [];
+
+      let cur = new Date(startDate);
+      while (cur <= endDate) {
+        const dateKey = formatDateKey(cur);
+        const dayOfWeek = cur.getDay(); 
+        const isRegularDay = isContractWorkdayForDate(dateKey, dayOfWeek);
+        const log = logs[dateKey] || { in: '', out: '', isHoliday: false, isExamDay: false, swapTargetDate: '' };
+        const effectiveHoliday = isRegularDay && !!log.isHoliday;
+        
+        let worked = 0;
+        if (effectiveHoliday) {
+          worked = DAILY_TARGET;
+        } else {
+          worked = calculateHours(log.in, log.out);
+        }
+
+        const isOffDayExamSwap = (!isRegularDay && !!log.isExamDay && !effectiveHoliday);
+        const isOffDayManualSwap = (!isRegularDay && !log.isExamDay && !!log.swapTargetDate && !effectiveHoliday);
+        const isManualSwappedOff = (isRegularDay && !!manualSwappedTargetMap[dateKey]);
+
+        let target = 0;
+        if (isOffDayExamSwap || isOffDayManualSwap) {
+          target = DAILY_TARGET;
+        } else if (isRegularDay && !isManualSwappedOff) {
+          target = DAILY_TARGET;
+        }
+
+        currentWeek.push({ 
+          dateKey, 
+          date: new Date(cur), 
+          log, 
+          worked, 
+          dayOfWeek,
+          isRegularDay,
+          effectiveHoliday,
+          target, 
+          balance: 0,
+          isOffDayExamSwap,
+          isOffDayManualSwap,
+          swappedFromOffKey: manualSwappedTargetMap[dateKey] || '',
+          isSwappedOff: isManualSwappedOff,
+          swappedType: isManualSwappedOff ? 'manual' : ''
+        });
+
+        if (dayOfWeek === 5 || cur.getTime() === endDate.getTime()) {
+          weeks.push(currentWeek);
+          currentWeek = [];
+        }
+
+        cur.setDate(cur.getDate() + 1);
+      }
+
+      weeks.forEach(weekDays => {
+        const examSwapDays = weekDays.filter(d => d.isOffDayExamSwap);
+        examSwapDays.forEach(examDay => {
+          const absentWorkday = weekDays.find(d => 
+            d.isRegularDay && 
+            !d.isSwappedOff &&
+            !d.effectiveHoliday && 
+            !d.log.in && 
+            !d.log.out
+          );
+
+          if (absentWorkday) {
+            absentWorkday.target = 0;
+            absentWorkday.isSwappedOff = true;
+            absentWorkday.swappedType = 'exam';
+            absentWorkday.swappedFromOffKey = examDay.dateKey;
+          } else {
+            const lastRegularWorkday = [...weekDays].reverse().find(d => d.isRegularDay && !d.isSwappedOff && d.target > 0);
+            if (lastRegularWorkday) {
+              lastRegularWorkday.target = 0;
+            }
+          }
+        });
+
+        weekDays.forEach(d => {
+          d.balance = d.worked - d.target;
+        });
+      });
+
+      return weeks;
     }
 
     function renderPeriodData(selectCurrentWeekIfAvailable = false) {
@@ -1038,61 +1889,25 @@
       const startDate = new Date(period.start);
       const endDate = new Date(period.end);
 
+      const weeks = computePeriodWeeks(startDate, endDate);
+
       let totalTarget = 0;
       let totalWorked = 0;
-
       let punchedWorked = 0;
       let punchedTarget = 0;
 
-      let weeks = [];
-      let currentWeek = [];
+      weeks.forEach(weekDays => {
+        weekDays.forEach(d => {
+          totalTarget += d.target;
+          totalWorked += d.worked;
 
-      let cur = new Date(startDate);
-      while (cur <= endDate) {
-        const dateKey = `${cur.getFullYear()}-${String(cur.getMonth()+1).padStart(2,'0')}-${String(cur.getDate()).padStart(2,'0')}`;
-        const dayOfWeek = cur.getDay(); 
-        const log = logs[dateKey] || { in: '', out: '', isHoliday: false };
-        
-        let worked = 0;
-        if (log.isHoliday) {
-          worked = DAILY_TARGET;
-        } else {
-          worked = calculateHours(log.in, log.out);
-        }
-
-        let target = 0;
-        if (dayOfWeek >= 0 && dayOfWeek <= 4) {
-          target = DAILY_TARGET; 
-        }
-
-        totalTarget += target;
-        totalWorked += worked;
-
-        const hasCompletedPunch = (log.in && log.out) || log.isHoliday;
-        if (hasCompletedPunch) {
-          punchedWorked += worked;
-          punchedTarget += target;
-        }
-
-        const dayBalance = worked - target;
-
-        currentWeek.push({ 
-          dateKey, 
-          date: new Date(cur), 
-          log, 
-          worked, 
-          dayOfWeek, 
-          target, 
-          balance: dayBalance 
+          const hasCompletedPunch = (d.log.in && d.log.out) || d.effectiveHoliday;
+          if (hasCompletedPunch) {
+            punchedWorked += d.worked;
+            punchedTarget += d.target;
+          }
         });
-
-        if (dayOfWeek === 5 || cur.getTime() === endDate.getTime()) {
-          weeks.push(currentWeek);
-          currentWeek = [];
-        }
-
-        cur.setDate(cur.getDate() + 1);
-      }
+      });
 
       if (selectCurrentWeekIfAvailable) {
         const todayKey = getTodayKey();
@@ -1120,10 +1935,10 @@
 
       weeks.forEach((w, idx) => {
         const btn = document.createElement('button');
-        btn.className = `px-3.5 py-1.5 text-xs rounded-xl font-bold whitespace-nowrap transition-all shadow-sm ${
+        btn.className = `px-3.5 py-1.5 text-xs rounded-full font-bold whitespace-nowrap transition-all ${
           selectedWeek === idx 
-            ? 'bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 text-white shadow-indigo-500/20' 
-            : 'bg-gradient-to-r from-slate-200 to-slate-300 dark:from-slate-700 dark:to-slate-800 text-slate-700 dark:text-slate-300 hover:scale-105'
+            ? 'bg-[#0A84FF] text-white dark:bg-sky-500 dark:text-slate-950 shadow-sm' 
+            : 'bg-[#EEF4FB] dark:bg-[#1E2433] text-slate-600 dark:text-slate-300 hover:bg-sky-100/70 dark:hover:bg-[#2C3548] border border-[#DCE8F7] dark:border-slate-700/60'
         }`;
         btn.innerText = `Week ${idx + 1}`;
         btn.onclick = () => { selectedWeek = idx; renderWeeklyTabs(weeks); };
@@ -1149,10 +1964,10 @@
       const wBalEl = document.getElementById('week-balance');
       if (wBalance >= 0) {
         wBalEl.innerText = formatHoursToHHMM(wBalance, true);
-        wBalEl.className = "text-emerald-600 dark:text-emerald-400 font-bold";
+        wBalEl.className = "text-emerald-600 dark:text-emerald-400 font-extrabold";
       } else {
         wBalEl.innerText = formatHoursToHHMM(wBalance);
-        wBalEl.className = "text-rose-600 dark:text-rose-400 font-bold";
+        wBalEl.className = "text-rose-600 dark:text-rose-400 font-extrabold";
       }
 
       renderLogsList(activeWeek);
@@ -1162,20 +1977,29 @@
       const container = document.getElementById('logs-container');
       container.innerHTML = '';
 
-      const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-
       weekData.forEach(item => {
         const div = document.createElement('div');
-        div.className = "flex items-center justify-between p-3 bg-gradient-to-r from-slate-100/90 via-slate-200/40 to-indigo-100/30 dark:from-slate-900/80 dark:via-slate-900/60 dark:to-indigo-950/30 rounded-xl text-xs border border-slate-300/70 dark:border-slate-700/60 hover:from-indigo-100/70 hover:to-slate-200 dark:hover:from-slate-800 dark:hover:to-indigo-950/50 transition-all shadow-sm";
+        div.className = "flex items-center justify-between p-3.5 bg-[#EEF4FB] dark:bg-[#1E2433] rounded-2xl text-xs border border-[#DCE8F7] dark:border-slate-700/60 hover:border-sky-300 dark:hover:border-sky-500/50 transition-all";
 
-        const isFriday = item.dayOfWeek === 5;
-        const isSaturday = item.dayOfWeek === 6;
-        const isHoliday = item.log.isHoliday;
+        const isHoliday = item.effectiveHoliday;
+        const isExamDay = !!item.log.isExamDay;
+        const swapTargetDate = item.log.swapTargetDate || '';
         
         let tag = '';
-        if (isHoliday) tag = '<span class="inline-block text-[10px] bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold px-2 py-0.5 rounded-full shadow-sm">Holiday 🎉</span>';
-        else if (isFriday) tag = '<span class="inline-block text-[10px] bg-gradient-to-r from-rose-500 to-pink-600 text-white font-bold px-2 py-0.5 rounded-full shadow-sm">Friday</span>';
-        else if (isSaturday) tag = '<span class="inline-block text-[10px] bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold px-2 py-0.5 rounded-full shadow-sm">OT Saturday</span>';
+        if (isHoliday) {
+          tag = '<span class="inline-block text-[10px] bg-purple-100 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 font-bold px-2.5 py-0.5 rounded-full">Holiday 🎉</span>';
+        } else if (item.isOffDayExamSwap) {
+          tag = '<span class="inline-block text-[10px] bg-sky-100 dark:bg-sky-950/80 text-[#0A84FF] dark:text-sky-300 font-bold px-2.5 py-0.5 rounded-full">Exam Swap 📝</span>';
+        } else if (item.isOffDayManualSwap) {
+          const targetDayName = DAY_NAMES[getDayOfWeekFromKey(swapTargetDate)];
+          tag = `<span class="inline-block text-[10px] bg-sky-100 dark:bg-sky-950/80 text-[#0A84FF] dark:text-sky-300 font-bold px-2.5 py-0.5 rounded-full">Swap for ${targetDayName} 🔄</span>`;
+        } else if (item.isSwappedOff) {
+          const sourceShortName = item.swappedFromOffKey ? SHORT_DAY_NAMES[getDayOfWeekFromKey(item.swappedFromOffKey)] : 'Off Day';
+          const offLabel = item.swappedType === 'exam' ? 'Swapped Off (Exam) 🔄' : `Swapped Off (${sourceShortName}) 🔄`;
+          tag = `<span class="inline-block text-[10px] bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 font-bold px-2.5 py-0.5 rounded-full">${offLabel}</span>`;
+        } else if (!item.isRegularDay) {
+          tag = '<span class="inline-block text-[10px] bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 font-bold px-2.5 py-0.5 rounded-full">Off Day (OT)</span>';
+        }
 
         const day = String(item.date.getDate()).padStart(2, '0');
         const month = String(item.date.getMonth() + 1).padStart(2, '0');
@@ -1185,23 +2009,23 @@
         const timeDisplay = isHoliday ? '07:00 Credited (Holiday)' : `${item.log.in ? format12Hour(item.log.in) : '--:--'} - ${item.log.out ? format12Hour(item.log.out) : '--:--'}`;
 
         const balText = formatHoursToHHMM(item.balance, true);
-        const balClass = item.balance >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400';
+        const balClass = item.balance >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400';
 
-        const tagHtml = tag ? `<div class="mt-0.5">${tag}</div>` : '';
+        const tagHtml = tag ? `<div class="mt-1">${tag}</div>` : '';
 
         div.innerHTML = `
-          <div class="cursor-pointer flex-1" onclick="openEditModal('${item.dateKey}', '${item.log.in || ''}', '${item.log.out || ''}', ${!!isHoliday})">
-            <div class="font-bold text-slate-800 dark:text-slate-200">${dayNames[item.dayOfWeek]} ${dateFormatted}</div>
+          <div class="cursor-pointer flex-1" onclick="openEditModal('${item.dateKey}', '${item.log.in || ''}', '${item.log.out || ''}', ${!!isHoliday}, ${isExamDay}, '${swapTargetDate}')">
+            <div class="font-extrabold text-slate-800 dark:text-slate-100">${DAY_NAMES[item.dayOfWeek]} <span class="font-semibold text-slate-400 dark:text-slate-500">${dateFormatted}</span></div>
             ${tagHtml}
-            <div class="text-slate-500 dark:text-slate-400 mt-0.5">${timeDisplay}</div>
+            <div class="text-slate-500 dark:text-slate-400 mt-1">${timeDisplay}</div>
           </div>
           
-          <div class="text-right mr-3 cursor-pointer" onclick="openEditModal('${item.dateKey}', '${item.log.in || ''}', '${item.log.out || ''}', ${!!isHoliday})">
-            <div class="font-bold text-slate-800 dark:text-slate-100">Spent: ${formatHoursToHHMM(item.worked)}</div>
-            <div class="text-[10px] text-slate-500 dark:text-slate-400">Need: ${formatHoursToHHMM(item.target)} | <span class="${balClass} font-semibold">${balText}</span></div>
+          <div class="text-right mr-3 cursor-pointer" onclick="openEditModal('${item.dateKey}', '${item.log.in || ''}', '${item.log.out || ''}', ${!!isHoliday}, ${isExamDay}, '${swapTargetDate}')">
+            <div class="font-extrabold text-slate-800 dark:text-slate-100">Spent: ${formatHoursToHHMM(item.worked)}</div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Need: ${formatHoursToHHMM(item.target)} | <span class="${balClass} font-bold">${balText}</span></div>
           </div>
 
-          <button onclick="deleteShiftDay('${item.dateKey}', event)" class="text-slate-400 dark:text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 p-1 rounded font-bold transition-all" title="Delete Day">
+          <button onclick="deleteShiftDay('${item.dateKey}', event)" class="text-slate-400 dark:text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 p-1.5 rounded-xl font-bold transition-all" title="Delete Day">
             🗑️
           </button>
         `;
@@ -1209,10 +2033,67 @@
       });
     }
 
-    function openEditModal(dateKey, inTime = '', outTime = '', isHoliday = false) {
+    function openEditModal(dateKey, inTime = '', outTime = '', isHoliday = false, isExamDay = false, swapTargetDate = '') {
       document.getElementById('edit-date').value = dateKey;
-      document.getElementById('edit-holiday').checked = isHoliday;
       document.getElementById('modal-title').innerText = `Edit ${dateKey}`;
+
+      const dayOfWeek = getDayOfWeekFromKey(dateKey);
+      const isOffDay = !isContractWorkdayForDate(dateKey, dayOfWeek);
+      const swapWrapper = document.getElementById('swap-day-wrapper');
+      const swapCheckbox = document.getElementById('edit-swap-day');
+      const optionsContainer = document.getElementById('swap-options-container');
+      const swapTargetSelect = document.getElementById('edit-swap-target');
+      const holidayWrapper = document.getElementById('holiday-field-wrapper');
+      const holidayCheckbox = document.getElementById('edit-holiday');
+
+      if (isOffDay) {
+        holidayWrapper.classList.add('hidden');
+        holidayCheckbox.checked = false;
+
+        swapWrapper.classList.remove('hidden');
+        const contractWeekdays = getContractWorkdaysInSameWeek(dateKey);
+        swapTargetSelect.innerHTML = '';
+
+        contractWeekdays.forEach(wd => {
+          const opt = document.createElement('option');
+          opt.value = wd.dateKey;
+          opt.innerText = wd.label;
+          swapTargetSelect.appendChild(opt);
+        });
+
+        if (swapTargetDate && contractWeekdays.some(w => w.dateKey === swapTargetDate)) {
+          swapTargetSelect.value = swapTargetDate;
+        } else {
+          const firstAbsent = contractWeekdays.find(w => {
+            const l = logs[w.dateKey];
+            return !l || (!l.in && !l.out && !l.isHoliday);
+          });
+          if (firstAbsent) swapTargetSelect.value = firstAbsent.dateKey;
+        }
+
+        const isSwap = (!!isExamDay || !!swapTargetDate);
+        swapCheckbox.checked = isSwap;
+
+        if (!isExamDay && swapTargetDate) {
+          currentSwapMode = 'manual';
+        } else {
+          currentSwapMode = 'exam';
+        }
+
+        if (isSwap) {
+          optionsContainer.classList.remove('hidden');
+          setSwapMode(currentSwapMode);
+        } else {
+          optionsContainer.classList.add('hidden');
+        }
+      } else {
+        holidayWrapper.classList.remove('hidden');
+        holidayCheckbox.checked = !!isHoliday;
+
+        swapWrapper.classList.add('hidden');
+        swapCheckbox.checked = false;
+        optionsContainer.classList.add('hidden');
+      }
 
       const inParsed = parse24To12(inTime, 'in');
       document.getElementById('edit-in-hour').value = inParsed.hour;
@@ -1226,7 +2107,7 @@
       document.getElementById('edit-out-min').value = outParsed.min;
       document.getElementById('edit-out-ampm').value = outParsed.ampm;
       
-      toggleHolidayInput();
+      toggleHolidayInput(false);
       document.getElementById('edit-modal').classList.remove('hidden');
     }
 
@@ -1236,8 +2117,14 @@
 
     function saveManualEdit() {
       const dateKey = document.getElementById('edit-date').value;
-      const isHoliday = document.getElementById('edit-holiday').checked;
+      const dayOfWeek = getDayOfWeekFromKey(dateKey);
+      const isOffDay = !isContractWorkdayForDate(dateKey, dayOfWeek);
+      const isHoliday = !isOffDay && document.getElementById('edit-holiday').checked;
       const hasOut = document.getElementById('edit-has-out').checked;
+      const isSwap = isOffDay && document.getElementById('edit-swap-day').checked;
+      
+      const isExamDay = isSwap && (currentSwapMode === 'exam');
+      const swapTargetDate = (isSwap && currentSwapMode === 'manual') ? document.getElementById('edit-swap-target').value : '';
 
       let inVal = '';
       let outVal = '';
@@ -1259,7 +2146,9 @@
       logs[dateKey] = {
         in: isHoliday ? '' : roundTime(inVal),
         out: (isHoliday || !hasOut) ? '' : roundTime(outVal),
-        isHoliday: isHoliday
+        isHoliday: isHoliday,
+        isExamDay: isExamDay,
+        swapTargetDate: swapTargetDate
       };
 
       saveLogs();
@@ -1267,56 +2156,53 @@
     }
 
     function buildPeriodSheetData(startDate, endDate) {
-      const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
       let rows = [];
       rows.push(['Date', 'Day', 'Punch In', 'Punch Out', 'Status', 'Worked', 'Needed', 'Daily Balance']);
 
+      const weeks = computePeriodWeeks(startDate, endDate);
+
       let totalTarget = 0;
       let totalWorked = 0;
-
       let punchedWorked = 0;
       let punchedTarget = 0;
 
-      let cur = new Date(startDate);
-      while (cur <= endDate) {
-        const dateKey = `${cur.getFullYear()}-${String(cur.getMonth()+1).padStart(2,'0')}-${String(cur.getDate()).padStart(2,'0')}`;
-        const dayOfWeek = cur.getDay(); 
-        const log = logs[dateKey] || { in: '', out: '', isHoliday: false };
-        
-        let worked = log.isHoliday ? DAILY_TARGET : calculateHours(log.in, log.out);
-        let target = (dayOfWeek >= 0 && dayOfWeek <= 4) ? DAILY_TARGET : 0;
+      weeks.forEach(weekDays => {
+        weekDays.forEach(d => {
+          totalTarget += d.target;
+          totalWorked += d.worked;
 
-        totalTarget += target;
-        totalWorked += worked;
+          const hasCompletedPunch = (d.log.in && d.log.out) || d.effectiveHoliday;
+          if (hasCompletedPunch) {
+            punchedWorked += d.worked;
+            punchedTarget += d.target;
+          }
 
-        const hasCompletedPunch = (log.in && log.out) || log.isHoliday;
-        if (hasCompletedPunch) {
-          punchedWorked += worked;
-          punchedTarget += target;
-        }
+          let status = 'Off Day';
+          if (d.effectiveHoliday) status = 'Holiday';
+          else if (d.isOffDayExamSwap) status = 'Exam Swap (Regular)';
+          else if (d.isOffDayManualSwap) {
+            const targetDayName = DAY_NAMES[getDayOfWeekFromKey(d.log.swapTargetDate)];
+            status = `Swap Day (for ${targetDayName})`;
+          }
+          else if (d.isSwappedOff) status = d.swappedType === 'exam' ? 'Swapped Off (Exam)' : 'Swapped Off';
+          else if (d.log.in && d.log.out) status = !d.isRegularDay ? 'Off Day (OT)' : 'Regular Shift';
+          else if (d.log.in) status = 'Punched In Only';
 
-        let status = 'Off Day';
-        if (log.isHoliday) status = 'Holiday';
-        else if (log.in && log.out) status = dayOfWeek === 5 ? 'Friday' : (dayOfWeek === 6 ? 'OT Saturday' : 'Regular Shift');
-        else if (log.in) status = 'Punched In Only';
+          const inStr = d.log.in ? format12Hour(d.log.in) : '--';
+          const outStr = d.log.out ? format12Hour(d.log.out) : '--';
 
-        const inStr = log.in ? format12Hour(log.in) : '--';
-        const outStr = log.out ? format12Hour(log.out) : '--';
-        const dailyBal = worked - target;
-
-        rows.push([
-          dateKey,
-          dayNames[dayOfWeek],
-          inStr,
-          outStr,
-          status,
-          formatHoursToHHMM(worked),
-          formatHoursToHHMM(target),
-          formatHoursToHHMM(dailyBal, true)
-        ]);
-
-        cur.setDate(cur.getDate() + 1);
-      }
+          rows.push([
+            d.dateKey,
+            DAY_NAMES[d.dayOfWeek],
+            inStr,
+            outStr,
+            status,
+            formatHoursToHHMM(d.worked),
+            formatHoursToHHMM(d.target),
+            formatHoursToHHMM(d.balance, true)
+          ]);
+        });
+      });
 
       const totalBalance = totalWorked - totalTarget;
       const punchedBalance = punchedWorked - punchedTarget;
@@ -1434,8 +2320,57 @@
       }, 500);
     }
 
+    function getBackupPayloadString() {
+      return JSON.stringify({
+        user_name: localStorage.getItem('user_name') || '',
+        user_id: localStorage.getItem('user_id') || '',
+        contract_days: contractDaysCount,
+        work_days: workDays,
+        contract_history: contractHistory,
+        shift_logs: logs
+      }, null, 2);
+    }
+
+    function applyImportedData(parsed) {
+      if (parsed && typeof parsed === 'object') {
+        if (parsed.shift_logs && typeof parsed.shift_logs === 'object') {
+          logs = parsed.shift_logs;
+          if (Array.isArray(parsed.work_days) && [3, 4, 5].includes(parsed.work_days.length)) {
+            workDays = parsed.work_days;
+            contractDaysCount = [3, 4, 5].includes(parsed.contract_days) ? parsed.contract_days : workDays.length;
+            localStorage.setItem('work_days', JSON.stringify(workDays));
+            localStorage.setItem('contract_days', String(contractDaysCount));
+          }
+          if (Array.isArray(parsed.contract_history) && parsed.contract_history.length > 0) {
+            contractHistory = parsed.contract_history.sort((a, b) => a.effectiveFrom.localeCompare(b.effectiveFrom));
+          } else {
+            contractHistory = [{
+              effectiveFrom: '2000-01-01',
+              contractDays: contractDaysCount,
+              workDays: [...workDays].sort((a, b) => a - b)
+            }];
+          }
+          localStorage.setItem('contract_history', JSON.stringify(contractHistory));
+          if (parsed.user_id !== undefined) {
+            localStorage.setItem('user_id', String(parsed.user_id || ''));
+          }
+          if (parsed.user_name) {
+            localStorage.setItem('user_name', parsed.user_name);
+            updateWelcomeDisplay(parsed.user_name);
+          }
+        } else {
+          logs = parsed;
+        }
+        syncProfileTabState();
+        populatePayPeriods();
+        saveLogs();
+        return true;
+      }
+      return false;
+    }
+
     async function exportData() {
-      const jsonStr = JSON.stringify(logs, null, 2);
+      const jsonStr = getBackupPayloadString();
       const fileName = `shift_backup_${getTodayKey()}.json`;
 
       if (navigator.share && navigator.canShare) {
@@ -1483,11 +2418,8 @@
       const reader = new FileReader();
       reader.onload = (e) => {
         try {
-          const importedLogs = JSON.parse(e.target.result);
-          if (typeof importedLogs === 'object' && importedLogs !== null) {
-            logs = importedLogs;
-            populatePayPeriods();
-            saveLogs();
+          const imported = JSON.parse(e.target.result);
+          if (applyImportedData(imported)) {
             closeJsonModal();
             alert("Backup successfully restored!");
           } else {
@@ -1512,7 +2444,7 @@
       if (mode === 'backup') {
         title.innerText = "Export / Backup JSON";
         desc.innerText = "Tap 'Download File', 'Copy JSON', or save the code below to your Notes.";
-        const exportContent = jsonText || JSON.stringify(logs, null, 2);
+        const exportContent = jsonText || getBackupPayloadString();
         textarea.value = exportContent;
 
         const blob = new Blob([exportContent], { type: 'application/json' });
@@ -1547,7 +2479,7 @@
     function copyJsonToClipboard() {
       const textarea = document.getElementById('json-textarea');
       if (!textarea.value.trim()) {
-        textarea.value = JSON.stringify(logs, null, 2);
+        textarea.value = getBackupPayloadString();
       }
       textarea.select();
       textarea.setSelectionRange(0, 99999);
@@ -1575,10 +2507,7 @@
 
       try {
         const imported = JSON.parse(text);
-        if (typeof imported === 'object' && imported !== null) {
-          logs = imported;
-          populatePayPeriods();
-          saveLogs();
+        if (applyImportedData(imported)) {
           closeJsonModal();
           alert("Backup successfully restored!");
         } else {
