@@ -118,7 +118,6 @@
       ctx.fillText('YM', cx, cy + 10);
 
       const iconUrl = canvas.toDataURL('image/png');
-      window.__APP_ICON_URL__ = iconUrl;
 
       const appleIcon = document.createElement('link');
       appleIcon.rel = 'apple-touch-icon';
@@ -194,14 +193,6 @@
 
     .scrollbar-none::-webkit-scrollbar { display: none; }
     .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
-
-    @keyframes ringPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.06); }
-    }
-    .alarm-ring-anim {
-      animation: ringPulse 0.9s infinite ease-in-out;
-    }
   </style>
 </head>
 <body class="bg-[#EEF4FB] dark:bg-[#1A1F2B] text-slate-800 dark:text-slate-100 font-sans transition-colors duration-300 relative overflow-x-hidden">
@@ -272,14 +263,6 @@
         <div class="flex items-center justify-between mb-3">
           <span id="current-date-display" class="text-[11px] font-bold text-sky-900/85 dark:text-sky-200 bg-[#F8FBFF]/75 dark:bg-[#2D3648]/80 px-3 py-1 rounded-full border border-[#DCE8F7] dark:border-slate-600/50"></span>
           <span id="punch-status" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#F8FBFF]/80 dark:bg-[#2D3648]/85 text-slate-700 dark:text-slate-200 border border-[#DCE8F7] dark:border-slate-600/50">Not Punched In</span>
-        </div>
-
-        <!-- ACTIVE ALARM STATUS PILL ON HOME -->
-        <div id="home-alarm-banner" onclick="switchView('profile')" class="hidden mb-2 flex items-center justify-between gap-2 bg-amber-100/85 dark:bg-amber-950/60 border border-amber-300/80 dark:border-amber-700/50 px-3 py-1.5 rounded-2xl cursor-pointer transition-all">
-          <span id="home-alarm-banner-text" class="text-[11px] font-bold text-amber-900 dark:text-amber-200 flex items-center gap-1.5">
-            ⏰ Next Punch Reminder: --:--
-          </span>
-          <span class="text-[10px] font-extrabold text-amber-700 dark:text-amber-300 underline">Manage</span>
         </div>
 
         <div class="text-center my-3">
@@ -476,60 +459,6 @@
           Save Profile & Schedule 🚀
         </button>
 
-        <!-- PUNCH-IN ALARMS SECTION -->
-        <div class="pt-4 border-t border-[#DCE8F7] dark:border-slate-700/70 space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <h3 class="text-sm font-extrabold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
-                ⏰ Punch-In Alarms
-              </h3>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                Rings on workdays until you Punch In
-              </p>
-            </div>
-            <label class="inline-flex items-center cursor-pointer gap-2">
-              <span id="alarms-master-label" class="text-[11px] font-extrabold text-[#0A84FF] dark:text-sky-400">ON</span>
-              <input type="checkbox" id="alarms-master-toggle" onchange="toggleMasterAlarms()" class="w-4 h-4 text-[#0A84FF] rounded focus:ring-[#0A84FF] cursor-pointer">
-            </label>
-          </div>
-
-          <!-- Add New Alarm Input Row -->
-          <div class="flex items-center gap-2 bg-[#EEF4FB] dark:bg-[#1E2433] p-2.5 rounded-2xl border border-[#DCE8F7] dark:border-slate-700/60">
-            <select id="alarm-add-hour" class="bg-[#F8FBFF] dark:bg-[#2A3346] border border-[#DCE8F7] dark:border-slate-600 px-2.5 py-2 rounded-xl font-bold text-slate-800 dark:text-slate-100 text-xs outline-none">
-              <option value="7">7</option><option value="8">8</option><option value="9" selected>9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option>
-              <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
-            </select>
-            <span class="font-black text-slate-400">:</span>
-            <select id="alarm-add-min" class="bg-[#F8FBFF] dark:bg-[#2A3346] border border-[#DCE8F7] dark:border-slate-600 px-2.5 py-2 rounded-xl font-bold text-slate-800 dark:text-slate-100 text-xs outline-none">
-              <option value="00">00</option><option value="05">05</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="25">25</option>
-              <option value="30">30</option><option value="35">35</option><option value="40">40</option><option value="45">45</option><option value="50">50</option><option value="55">55</option>
-            </select>
-            <select id="alarm-add-ampm" class="bg-[#F8FBFF] dark:bg-[#2A3346] border border-[#DCE8F7] dark:border-slate-600 px-2.5 py-2 rounded-xl font-bold text-slate-800 dark:text-slate-100 text-xs outline-none">
-              <option value="AM" selected>AM</option><option value="PM">PM</option>
-            </select>
-            <button type="button" onclick="addPunchAlarm()" class="flex-1 bg-[#0A84FF] hover:bg-[#0070E0] dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 text-white font-extrabold py-2 px-3 rounded-xl text-xs shadow-sm transition-all">
-              + Add
-            </button>
-          </div>
-
-          <!-- Alarms List -->
-          <div id="alarms-list-container" class="space-y-2">
-          </div>
-
-          <!-- Mobile Background & Native Calendar Alarm Sync Buttons -->
-          <div class="grid grid-cols-2 gap-2 pt-1">
-            <button type="button" onclick="enableMobileNotificationsAndTest()" class="py-2.5 px-3 rounded-2xl bg-emerald-100/90 hover:bg-emerald-200/80 dark:bg-emerald-950/70 dark:hover:bg-emerald-900/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 font-extrabold text-[11px] transition-all flex items-center justify-center gap-1.5">
-              🔔 Enable & Test Ring
-            </button>
-            <button type="button" onclick="exportAlarmsToCalendarICS()" class="py-2.5 px-3 rounded-2xl bg-amber-100/90 hover:bg-amber-200/80 dark:bg-amber-950/70 dark:hover:bg-amber-900/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 font-extrabold text-[11px] transition-all flex items-center justify-center gap-1.5">
-              📅 Phone Alarm Sync
-            </button>
-          </div>
-          <p class="text-[10px] text-slate-400 dark:text-slate-500 leading-relaxed text-center">
-            Tip: Tap <strong>Phone Alarm Sync</strong> once to add recurring alerts directly to your phone's native Calendar/Alarm app so it rings even when the browser is completely closed.
-          </p>
-        </div>
-
         <div class="pt-1 text-center select-none">
           <p class="text-[10px] font-bold tracking-widest uppercase text-slate-400 dark:text-slate-500">
             Designed by Youssef Mahmoud
@@ -639,29 +568,6 @@
         </button>
 
       </nav>
-    </div>
-  </div>
-
-  <!-- ACTIVE RINGING ALARM MODAL -->
-  <div id="alarm-ring-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md hidden flex items-center justify-center p-4 z-[80] modal-container">
-    <div class="bg-[#F8FBFF] dark:bg-[#242B3A] p-6 rounded-3xl shadow-2xl w-full max-w-sm border-2 border-amber-400 dark:border-amber-500 text-center alarm-ring-anim">
-      <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-amber-100 dark:bg-amber-950/80 flex items-center justify-center text-4xl shadow-md">
-        ⏰
-      </div>
-      <h3 class="font-black text-xl text-slate-900 dark:text-slate-100">Punch-In Reminder!</h3>
-      <p id="alarm-ring-time-label" class="text-sm font-extrabold text-[#0A84FF] dark:text-sky-400 mt-1">09:00 AM Alarm</p>
-      <p class="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
-        You haven't punched in yet today. Tap <strong>Punch In Now</strong> to log your shift and stop all remaining alarms for today!
-      </p>
-
-      <div class="space-y-2.5 mt-5">
-        <button onclick="punchInFromAlarm()" class="w-full bg-[#0A84FF] hover:bg-[#0070E0] dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 text-white font-extrabold py-3.5 px-4 rounded-2xl shadow-lg text-sm transition-all">
-          ✅ Punch In Now (Stop Alarms)
-        </button>
-        <button onclick="dismissCurrentAlarm()" class="w-full bg-[#EEF4FB] dark:bg-[#1E2433] hover:bg-slate-200 dark:hover:bg-[#2B3447] text-slate-700 dark:text-slate-200 font-bold py-2.5 px-4 rounded-2xl text-xs transition-all">
-          Dismiss This Alarm
-        </button>
-      </div>
     </div>
   </div>
 
@@ -892,25 +798,17 @@
       </div>
     </div>
   </div>
+
   <script>
     const DAILY_TARGET = 7;
     const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     const SHORT_DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-    const ICS_DAY_CODES = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
     const DEFAULT_WORKDAYS = [0, 1, 2, 3, 4];
 
     let logs = JSON.parse(localStorage.getItem('shift_logs') || '{}');
     let workDays = JSON.parse(localStorage.getItem('work_days') || JSON.stringify(DEFAULT_WORKDAYS));
     let contractDaysCount = parseInt(localStorage.getItem('contract_days') || String(workDays.length || 5), 10);
     if (![3, 4, 5].includes(contractDaysCount)) contractDaysCount = 5;
-
-    // PUNCH-IN ALARMS STATE
-    let punchAlarms = JSON.parse(localStorage.getItem('punch_alarms') || '[]');
-    let alarmsMasterEnabled = localStorage.getItem('alarms_master_enabled') !== 'false';
-    let triggeredAlarmsToday = JSON.parse(localStorage.getItem('triggered_alarms_today') || '{}');
-    let activeRingingAlarmId = null;
-    let alarmAudioInterval = null;
-    let alarmAudioCtx = null;
 
     let contractHistory = [];
     (function initContractHistory() {
@@ -943,43 +841,6 @@
     let selectedPeriodIndex = 0;
     let currentSwapMode = 'exam';
 
-    // REGISTER INLINE SERVICE WORKER FOR BACKGROUND NOTIFICATIONS
-    let swRegistration = null;
-    (function registerBackgroundWorker() {
-      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        const swCode = `
-          self.addEventListener('install', (e) => self.skipWaiting());
-          self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
-          self.addEventListener('notificationclick', (event) => {
-            event.notification.close();
-            event.waitUntil(
-              self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
-                if (clients.length > 0) {
-                  clients[0].focus();
-                  clients[0].postMessage({ type: 'PUNCH_IN_FROM_NOTIFICATION' });
-                } else {
-                  self.clients.openWindow('./');
-                }
-              })
-            );
-          });
-        `;
-        try {
-          const blob = new Blob([swCode], { type: 'application/javascript' });
-          const swUrl = URL.createObjectURL(blob);
-          navigator.serviceWorker.register(swUrl).then(reg => {
-            swRegistration = reg;
-          }).catch(() => {});
-
-          navigator.serviceWorker.addEventListener('message', (event) => {
-            if (event.data && event.data.type === 'PUNCH_IN_FROM_NOTIFICATION') {
-              punchInFromAlarm();
-            }
-          });
-        } catch (e) {}
-      }
-    })();
-
     window.onload = () => {
       checkUserName();
       updateThemeButtonUI();
@@ -988,12 +849,7 @@
       renderTodayStatus();
       renderPeriodData(true);
       syncProfileTabState();
-      renderAlarmsUI();
-      updateHomeAlarmBanner();
-      setInterval(() => {
-        runLiveTimer();
-        checkPunchAlarmsTick();
-      }, 1000);
+      setInterval(runLiveTimer, 1000);
     };
 
     function getScheduleForDate(dateKey) {
@@ -1115,7 +971,6 @@
       updateProfileIdentityCard(currentName || 'Guest', currentId, contractDaysCount);
       renderProfileContractButtons();
       renderProfileWorkdaysSelector();
-      renderAlarmsUI();
     }
 
     function updateProfileIdentityCard(name, userId, daysCount) {
@@ -1316,7 +1171,6 @@
       document.getElementById('name-modal').classList.add('hidden');
       renderTodayStatus();
       renderPeriodData(true);
-      updateHomeAlarmBanner();
 
       if (fromProfileTab) {
         alert("Profile & Schedule updated successfully!");
@@ -1325,341 +1179,6 @@
 
     function updateWelcomeDisplay(name) {
       document.getElementById('welcome-message').innerText = `Welcome back, ${name} 👋 (${contractDaysCount}d)`;
-    }
-
-    // ==========================================
-    // PUNCH-IN ALARMS MANAGEMENT & RING ENGINE
-    // ==========================================
-    function saveAlarmsToStorage() {
-      punchAlarms.sort((a, b) => a.time24.localeCompare(b.time24));
-      localStorage.setItem('punch_alarms', JSON.stringify(punchAlarms));
-      localStorage.setItem('alarms_master_enabled', String(alarmsMasterEnabled));
-      renderAlarmsUI();
-      updateHomeAlarmBanner();
-    }
-
-    function toggleMasterAlarms() {
-      alarmsMasterEnabled = document.getElementById('alarms-master-toggle').checked;
-      if (alarmsMasterEnabled && 'Notification' in window && Notification.permission === 'default') {
-        Notification.requestPermission().catch(() => {});
-      }
-      saveAlarmsToStorage();
-    }
-
-    function addPunchAlarm() {
-      const h = document.getElementById('alarm-add-hour').value;
-      const m = document.getElementById('alarm-add-min').value;
-      const ap = document.getElementById('alarm-add-ampm').value;
-      const time24 = format12To24(h, m, ap);
-
-      if (punchAlarms.some(a => a.time24 === time24)) {
-        alert(`Alarm for ${format12Hour(time24)} already exists!`);
-        return;
-      }
-
-      if ('Notification' in window && Notification.permission === 'default') {
-        Notification.requestPermission().catch(() => {});
-      }
-
-      punchAlarms.push({
-        id: 'alm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        time24: time24,
-        enabled: true
-      });
-      saveAlarmsToStorage();
-    }
-
-    function toggleSingleAlarm(alarmId) {
-      const alm = punchAlarms.find(a => a.id === alarmId);
-      if (!alm) return;
-      alm.enabled = !alm.enabled;
-      saveAlarmsToStorage();
-    }
-
-    function deletePunchAlarm(alarmId) {
-      punchAlarms = punchAlarms.filter(a => a.id !== alarmId);
-      saveAlarmsToStorage();
-    }
-
-    function renderAlarmsUI() {
-      const toggleEl = document.getElementById('alarms-master-toggle');
-      const labelEl = document.getElementById('alarms-master-label');
-      const listEl = document.getElementById('alarms-list-container');
-      if (!toggleEl || !listEl) return;
-
-      toggleEl.checked = alarmsMasterEnabled;
-      labelEl.innerText = alarmsMasterEnabled ? 'ON' : 'OFF';
-      labelEl.className = alarmsMasterEnabled
-        ? 'text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400'
-        : 'text-[11px] font-extrabold text-slate-400 dark:text-slate-500';
-
-      listEl.innerHTML = '';
-
-      if (punchAlarms.length === 0) {
-        listEl.innerHTML = `
-          <div class="text-center py-3 px-2 rounded-2xl bg-[#EEF4FB]/70 dark:bg-[#1E2433]/70 border border-dashed border-[#DCE8F7] dark:border-slate-700 text-[11px] text-slate-400 dark:text-slate-500 font-semibold">
-            No alarms added yet. Pick a time above and tap <strong>+ Add</strong>.
-          </div>
-        `;
-        return;
-      }
-
-      punchAlarms.forEach((alm, idx) => {
-        const row = document.createElement('div');
-        row.className = `flex items-center justify-between p-3 rounded-2xl bg-[#EEF4FB] dark:bg-[#1E2433] border border-[#DCE8F7] dark:border-slate-700/60 transition-all ${(!alarmsMasterEnabled || !alm.enabled) ? 'opacity-55' : ''}`;
-
-        row.innerHTML = `
-          <div class="flex items-center gap-2.5">
-            <span class="w-7 h-7 rounded-xl bg-sky-100 dark:bg-sky-950/80 text-[#0A84FF] dark:text-sky-300 font-black text-xs flex items-center justify-center">
-              #${idx + 1}
-            </span>
-            <div>
-              <div class="text-sm font-black text-slate-800 dark:text-slate-100 tabular-nums">${format12Hour(alm.time24)}</div>
-              <div class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Workdays · Stops once punched in</div>
-            </div>
-          </div>
-          <div class="flex items-center gap-2">
-            <input type="checkbox" ${alm.enabled ? 'checked' : ''} onchange="toggleSingleAlarm('${alm.id}')" class="w-4 h-4 text-[#0A84FF] rounded focus:ring-[#0A84FF] cursor-pointer">
-            <button type="button" onclick="deletePunchAlarm('${alm.id}')" class="text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 p-1 rounded-lg text-xs font-bold transition-all" title="Delete Alarm">
-              🗑️
-            </button>
-          </div>
-        `;
-        listEl.appendChild(row);
-      });
-    }
-
-    function updateHomeAlarmBanner() {
-      const banner = document.getElementById('home-alarm-banner');
-      const bannerText = document.getElementById('home-alarm-banner-text');
-      if (!banner || !bannerText) return;
-
-      const today = getTodayKey();
-      const entry = logs[today];
-      const alreadyPunchedToday = entry && (!!entry.in || !!entry.isHoliday);
-      const isWorkday = isContractWorkdayForDate(today);
-      const activeAlarms = punchAlarms.filter(a => a.enabled);
-
-      if (!alarmsMasterEnabled || activeAlarms.length === 0 || !isWorkday || alreadyPunchedToday) {
-        banner.classList.add('hidden');
-        return;
-      }
-
-      const nowStr = getTimeNow();
-      const upcoming = activeAlarms.find(a => a.time24 >= nowStr) || activeAlarms[0];
-      bannerText.innerText = `⏰ ${activeAlarms.length} Reminder${activeAlarms.length > 1 ? 's' : ''} Active · Next: ${format12Hour(upcoming.time24)}`;
-      banner.classList.remove('hidden');
-    }
-
-    function playAlarmSoundPattern() {
-      try {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-        if (!alarmAudioCtx) {
-          alarmAudioCtx = new AudioContextClass();
-        }
-        if (alarmAudioCtx.state === 'suspended') {
-          alarmAudioCtx.resume();
-        }
-
-        const now = alarmAudioCtx.currentTime;
-        [0, 0.22, 0.44].forEach((offset, idx) => {
-          const osc = alarmAudioCtx.createOscillator();
-          const gain = alarmAudioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(idx === 2 ? 1046.5 : 880, now + offset);
-          gain.gain.setValueAtTime(0.001, now + offset);
-          gain.gain.exponentialRampToValueAtTime(0.35, now + offset + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.18);
-          osc.connect(gain);
-          gain.connect(alarmAudioCtx.destination);
-          osc.start(now + offset);
-          osc.stop(now + offset + 0.19);
-        });
-      } catch (e) {}
-
-      if (navigator.vibrate) {
-        try { navigator.vibrate([400, 200, 400, 200, 600]); } catch (e) {}
-      }
-    }
-
-    function startAlarmRingLoop() {
-      stopAlarmRingLoop();
-      playAlarmSoundPattern();
-      alarmAudioInterval = setInterval(playAlarmSoundPattern, 1800);
-    }
-
-    function stopAlarmRingLoop() {
-      if (alarmAudioInterval) {
-        clearInterval(alarmAudioInterval);
-        alarmAudioInterval = null;
-      }
-      if (navigator.vibrate) {
-        try { navigator.vibrate(0); } catch (e) {}
-      }
-    }
-
-    function sendSystemNotification(title, bodyText) {
-      if (!('Notification' in window) || Notification.permission !== 'granted') return;
-      const options = {
-        body: bodyText,
-        icon: window.__APP_ICON_URL__ || undefined,
-        badge: window.__APP_ICON_URL__ || undefined,
-        tag: 'punch-in-reminder',
-        renotify: true,
-        requireInteraction: true,
-        vibrate: [400, 200, 400]
-      };
-
-      if (swRegistration && swRegistration.showNotification) {
-        swRegistration.showNotification(title, options).catch(() => {
-          try { new Notification(title, options); } catch (e) {}
-        });
-      } else {
-        try { new Notification(title, options); } catch (e) {}
-      }
-    }
-
-    function triggerAlarmAlert(alarmObj) {
-      activeRingingAlarmId = alarmObj.id;
-      const timeLabel = format12Hour(alarmObj.time24);
-      document.getElementById('alarm-ring-time-label').innerText = `${timeLabel} Reminder`;
-      document.getElementById('alarm-ring-modal').classList.remove('hidden');
-
-      startAlarmRingLoop();
-      sendSystemNotification(
-        `⏰ Punch In Reminder (${timeLabel})`,
-        `You haven't punched in yet! Open Youssef's Shift Tracker to Punch In.`
-      );
-    }
-
-    function dismissCurrentAlarm() {
-      stopAlarmRingLoop();
-      activeRingingAlarmId = null;
-      document.getElementById('alarm-ring-modal').classList.add('hidden');
-    }
-
-    function punchInFromAlarm() {
-      dismissCurrentAlarm();
-      punchInNow();
-    }
-
-    function checkPunchAlarmsTick() {
-      if (!alarmsMasterEnabled || punchAlarms.length === 0) return;
-
-      const today = getTodayKey();
-      const entry = logs[today];
-      // If user already punched in or marked holiday today, do NOT ring any alarms
-      if (entry && (entry.in || entry.isHoliday)) {
-        if (activeRingingAlarmId) dismissCurrentAlarm();
-        return;
-      }
-
-      // Only ring on scheduled workdays (or swap days marked today)
-      const isWorkday = isContractWorkdayForDate(today);
-      const isSwapToday = entry && (entry.isExamDay || entry.swapTargetDate);
-      if (!isWorkday && !isSwapToday) return;
-
-      // Clean old date keys from triggered map
-      Object.keys(triggeredAlarmsToday).forEach(k => {
-        if (!k.startsWith(today + '_')) delete triggeredAlarmsToday[k];
-      });
-
-      const now = new Date();
-      const currentHHMM = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-
-      for (const alm of punchAlarms) {
-        if (!alm.enabled) continue;
-        const trigKey = `${today}_${alm.id}`;
-        if (alm.time24 === currentHHMM && !triggeredAlarmsToday[trigKey]) {
-          triggeredAlarmsToday[trigKey] = true;
-          localStorage.setItem('triggered_alarms_today', JSON.stringify(triggeredAlarmsToday));
-          triggerAlarmAlert(alm);
-          break;
-        }
-      }
-    }
-
-    function enableMobileNotificationsAndTest() {
-      if ('Notification' in window) {
-        Notification.requestPermission().then(perm => {
-          if (perm === 'granted') {
-            sendSystemNotification('🔔 Alarms Enabled!', 'Your Punch-In alarms are active and ready to notify you.');
-          }
-          triggerAlarmAlert({ id: 'test_alarm', time24: getTimeNow() });
-        }).catch(() => {
-          triggerAlarmAlert({ id: 'test_alarm', time24: getTimeNow() });
-        });
-      } else {
-        triggerAlarmAlert({ id: 'test_alarm', time24: getTimeNow() });
-      }
-    }
-
-    // GENERATES NATIVE .ICS CALENDAR ALARMS SO PHONE RINGS EVEN WHEN BROWSER IS 100% CLOSED
-    function exportAlarmsToCalendarICS() {
-      const activeAlarms = punchAlarms.filter(a => a.enabled);
-      if (activeAlarms.length === 0) {
-        alert("Please add and enable at least one alarm time first!");
-        return;
-      }
-
-      const byDays = [...workDays].sort((a, b) => a - b).map(d => ICS_DAY_CODES[d]).join(',');
-      if (!byDays) {
-        alert("Please select your workdays in Profile first!");
-        return;
-      }
-
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      const dtStamp = `${y}${m}${d}T000000Z`;
-
-      let icsLines = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//Youssef Shift Tracker//Punch In Alarms//EN',
-        'CALSCALE:GREGORIAN',
-        'METHOD:PUBLISH'
-      ];
-
-      activeAlarms.forEach((alm, idx) => {
-        const [hh, mm] = alm.time24.split(':');
-        const dtStart = `${y}${m}${d}T${hh}${mm}00`;
-        const endHour = String((parseInt(hh, 10) + 1) % 24).padStart(2, '0');
-        const dtEnd = `${y}${m}${d}T${endHour}${mm}00`;
-
-        icsLines.push(
-          'BEGIN:VEVENT',
-          `UID:punch-alarm-${alm.id}@youssefshifttracker`,
-          `DTSTAMP:${dtStamp}`,
-          `DTSTART:${dtStart}`,
-          `DTEND:${dtEnd}`,
-          `RRULE:FREQ=WEEKLY;BYDAY=${byDays}`,
-          `SUMMARY:⏰ Punch In Reminder #${idx + 1} (${format12Hour(alm.time24)})`,
-          'DESCRIPTION:Open Youssef Shift Tracker and tap Punch In!',
-          'BEGIN:VALARM',
-          'TRIGGER:PT0M',
-          'ACTION:DISPLAY',
-          'DESCRIPTION:Time to Punch In!',
-          'END:VALARM',
-          'END:VEVENT'
-        );
-      });
-
-      icsLines.push('END:VCALENDAR');
-      const icsContent = icsLines.join('\r\n');
-      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Punch_In_Alarms.ics';
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(() => {
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-      }, 500);
     }
 
     function toggleTheme() {
@@ -1739,7 +1258,6 @@
       localStorage.setItem('shift_logs', JSON.stringify(logs));
       renderTodayStatus();
       renderPeriodData(false);
-      updateHomeAlarmBanner();
     }
 
     function roundTime(timeStr) {
@@ -1868,7 +1386,6 @@
       logs[today].in = roundedNow;
       logs[today].out = '';
       logs[today].isHoliday = false;
-      if (activeRingingAlarmId) dismissCurrentAlarm();
       saveLogs();
     }
 
@@ -2810,8 +2327,6 @@
         contract_days: contractDaysCount,
         work_days: workDays,
         contract_history: contractHistory,
-        punch_alarms: punchAlarms,
-        alarms_master_enabled: alarmsMasterEnabled,
         shift_logs: logs
       }, null, 2);
     }
@@ -2836,11 +2351,6 @@
             }];
           }
           localStorage.setItem('contract_history', JSON.stringify(contractHistory));
-          if (Array.isArray(parsed.punch_alarms)) {
-            punchAlarms = parsed.punch_alarms;
-            alarmsMasterEnabled = parsed.alarms_master_enabled !== false;
-            saveAlarmsToStorage();
-          }
           if (parsed.user_id !== undefined) {
             localStorage.setItem('user_id', String(parsed.user_id || ''));
           }
